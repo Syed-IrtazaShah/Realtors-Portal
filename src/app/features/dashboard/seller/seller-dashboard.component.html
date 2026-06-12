@@ -1,0 +1,84 @@
+<div class="page-wrap">
+  <div class="page-header">
+    <div class="page-header-text">
+      <h1 class="page-title">Seller Dashboard</h1>
+      <p class="page-subtitle">Welcome back. Here’s your overview.</p>
+    </div>
+    <a class="btn-primary" routerLink="/dashboard/seller/properties/new" [class.disabled]="packageExpired || !canAddListing" [attr.aria-disabled]="packageExpired || !canAddListing">
+      <mat-icon>add</mat-icon>
+      Add Listing
+    </a>
+  </div>
+
+  <div *ngIf="packageExpired" class="warning-card">
+    <mat-icon class="warning-icon">warning</mat-icon>
+    <div>
+      <h3>Package Expired</h3>
+      <p>Your subscription has expired. Renew to continue listing properties.</p>
+      <div class="warning-actions">
+        <a routerLink="/dashboard/seller/payments" class="warning-link">Renew Package</a>
+        <a routerLink="/dashboard/seller/payments" class="warning-link">Upgrade Package</a>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="!packageExpired && !canAddListing && remainingAds === 0" class="warning-card">
+    <mat-icon class="warning-icon">info</mat-icon>
+    <div>
+      <h3>Listing limit reached</h3>
+      <p>You have used all your listing slots. Upgrade your package to add more.</p>
+      <a routerLink="/dashboard/seller/payments" class="warning-link">Upgrade Package</a>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="skeleton-wrap">
+    <div class="skeleton-card" *ngFor="let i of [1,2,3,4]"></div>
+  </div>
+
+  <div *ngIf="!loading && stats" class="stats-grid">
+    <div class="stat-card">
+      <mat-icon class="stat-icon">home_work</mat-icon>
+      <div class="stat-body">
+        <span class="stat-value">{{ stats.activeListings }}</span>
+        <span class="stat-label">Active Listings</span>
+      </div>
+    </div>
+    <div class="stat-card stat-card-progress">
+      <mat-icon class="stat-icon">campaign</mat-icon>
+      <div class="stat-body">
+        <span class="stat-value">{{ stats.remainingAds }}</span>
+        <span class="stat-label">Remaining Ads</span>
+        <div *ngIf="listingLimit > 0" class="stat-progress-wrap">
+          <div class="stat-progress-bar">
+            <div class="stat-progress-fill" [style.width.%]="(stats.remainingAds / listingLimit) * 100"></div>
+          </div>
+          <span class="stat-progress-text">{{ stats.remainingAds }} / {{ listingLimit }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <mat-icon class="stat-icon">event</mat-icon>
+      <div class="stat-body">
+        <span class="stat-value">{{ stats.packageExpiryDays }}</span>
+        <span class="stat-label">Package Expiry (days)</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <mat-icon class="stat-icon">visibility</mat-icon>
+      <div class="stat-body">
+        <span class="stat-value">{{ stats.totalViews }}</span>
+        <span class="stat-label">Total Views</span>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading" class="quick-actions">
+    <a routerLink="/dashboard/seller/listings" class="quick-link">
+      <span class="quick-link-icon"><mat-icon>list</mat-icon></span>
+      <span class="quick-link-label">View My Listings</span>
+    </a>
+    <a routerLink="/dashboard/seller/package" class="quick-link">
+      <span class="quick-link-icon"><mat-icon>card_membership</mat-icon></span>
+      <span class="quick-link-label">My Package</span>
+    </a>
+  </div>
+</div>

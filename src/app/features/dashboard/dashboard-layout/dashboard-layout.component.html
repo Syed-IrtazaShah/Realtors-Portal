@@ -1,0 +1,46 @@
+<div class="dashboard-layout">
+  <div class="sidebar-backdrop" *ngIf="sidebarOpen" (click)="sidebarOpen = false" aria-hidden="true"></div>
+  <aside class="dashboard-sidebar" [class.sidebar-open]="sidebarOpen">
+    <div class="sidebar-brand">
+      <span class="brand-text">EstateFlow</span>
+    </div>
+    <nav class="sidebar-nav">
+      <ng-container *ngFor="let item of menuItems">
+        <a *ngIf="!isLogout(item)"
+           [routerLink]="item.path"
+           routerLinkActive="active"
+           class="nav-item"
+           (click)="onNavClick()">
+          <mat-icon class="nav-icon">{{ item.icon }}</mat-icon>
+          <span class="nav-label">{{ item.label }}</span>
+        </a>
+        <button *ngIf="isLogout(item)"
+                type="button"
+                class="nav-item logout-btn-sidebar"
+                (click)="logout()">
+          <mat-icon class="nav-icon">{{ item.icon }}</mat-icon>
+          <span class="nav-label">{{ item.label }}</span>
+        </button>
+      </ng-container>
+    </nav>
+  </aside>
+  <div class="dashboard-main">
+    <header class="dashboard-header">
+      <button type="button" class="header-menu-btn" aria-label="Toggle menu" (click)="sidebarOpen = !sidebarOpen">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <div class="header-spacer"></div>
+      <div class="header-actions">
+        <span class="user-name">{{ auth.getUser()?.firstName }} {{ auth.getUser()?.lastName }}</span>
+        <span class="role-badge">{{ role === 'seller' ? 'Seller' : role === 'agent' ? 'Agent' : 'Admin' }}</span>
+        <button type="button" class="logout-btn" (click)="logout()">
+          <mat-icon>logout</mat-icon>
+          Logout
+        </button>
+      </div>
+    </header>
+    <main class="dashboard-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

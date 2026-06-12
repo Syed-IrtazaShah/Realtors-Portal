@@ -1,0 +1,176 @@
+<div class="home-container">
+  <section class="hero-section hero-bg" aria-label="Hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-inner">
+      <h1 class="hero-title">Find Your Dream Property</h1>
+      <p class="hero-subtitle">Explore luxurious homes in your city with ease.</p>
+      <a class="cta-button" routerLink="/visitor/properties">Explore Properties</a>
+    </div>
+    <div class="hero-carousel-wrap" *ngIf="carouselItems.length">
+      <button type="button" class="carousel-nav carousel-prev" aria-label="Previous" (click)="prevCarousel()">
+        <mat-icon>chevron_left</mat-icon>
+      </button>
+      <div class="hero-carousel">
+        <div class="hero-carousel-track" [style.transform]="carouselTransform">
+          <a *ngFor="let property of carouselItems; let i = index" class="hero-carousel-card"
+             [routerLink]="['/visitor/properties']" [queryParams]="{ propertyId: property.id }"
+             [class.center]="i === carouselIndex">
+            <div class="hero-carousel-image-wrap">
+              <img [src]="(property.images && property.images[0]) || defaultPropertyImage" [alt]="property.title" loading="eager">
+            </div>
+            <div class="hero-carousel-info">
+              <span class="hero-carousel-name">{{ property.title }}</span>
+              <span class="hero-carousel-price">{{ property.price | currency }}</span>
+            </div>
+          </a>
+        </div>
+      </div>
+      <button type="button" class="carousel-nav carousel-next" aria-label="Next" (click)="nextCarousel()">
+        <mat-icon>chevron_right</mat-icon>
+      </button>
+    </div>
+  </section>
+
+  <section class="search-bar-section" data-section>
+    <mat-card class="search-card search-card-floating">
+      <mat-card-content>
+        <p class="search-title">Find your perfect home</p>
+        <form [formGroup]="searchForm" (ngSubmit)="onHomeSearch()" class="search-form">
+          <mat-form-field appearance="outline" class="search-field">
+            <mat-label>Keyword</mat-label>
+            <input matInput formControlName="keyword" placeholder="City, address, or keyword">
+            <mat-icon matSuffix>search</mat-icon>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="search-field">
+            <mat-label>Location</mat-label>
+            <input matInput formControlName="location" placeholder="Enter location">
+            <mat-icon matSuffix>location_on</mat-icon>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="search-field">
+            <mat-label>Property Type</mat-label>
+            <mat-select formControlName="propertyType">
+              <mat-option value="">All Types</mat-option>
+              <mat-option value="house">House</mat-option>
+              <mat-option value="apartment">Apartment</mat-option>
+            </mat-select>
+            <mat-icon matSuffix>home</mat-icon>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="search-field">
+            <mat-label>Budget</mat-label>
+            <input matInput type="number" formControlName="budget" placeholder="Enter budget">
+            <mat-icon matSuffix>attach_money</mat-icon>
+          </mat-form-field>
+          <button mat-raised-button type="submit" class="search-btn button-hover">SEARCH NOW</button>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  </section>
+
+  <section class="categories-section" data-section>
+    <div class="section-header categories-header">
+      <h2 class="section-title">Browse by Category</h2>
+      <p class="section-subtitle">Find the right property type for your needs</p>
+    </div>
+    <div class="categories-grid">
+      <button mat-button *ngFor="let cat of categories" class="category-card" (click)="goToCategory(cat.id)">
+        <span class="category-icon-wrap">
+          <mat-icon class="category-icon">{{ cat.icon }}</mat-icon>
+        </span>
+        <span class="category-name">{{ cat.name }}</span>
+        <span class="category-desc">{{ cat.description }}</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="mortgage-section" data-section>
+    <div class="section-header">
+      <h2 class="section-title">Mortgage Calculator</h2>
+      <p class="section-subtitle">Estimate your monthly payment</p>
+    </div>
+    <div class="mortgage-wrap">
+      <app-mortgage-calculator></app-mortgage-calculator>
+    </div>
+  </section>
+
+  <section class="why-choose-section" data-section>
+    <div class="section-header">
+      <h2 class="section-title">Why Choose Us</h2>
+      <p class="section-subtitle">We make finding and securing your next home simple and trustworthy.</p>
+    </div>
+    <div class="why-choose-grid">
+      <div class="why-item" *ngFor="let item of whyItems">
+        <div class="why-icon-wrap"><mat-icon>{{ item.icon }}</mat-icon></div>
+        <h3 class="why-title">{{ item.title }}</h3>
+        <p class="why-desc">{{ item.desc }}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="popular-section" data-section>
+    <div class="section-header">
+      <h2 class="section-title">Find Your Dream Property</h2>
+      <div class="filter-pills">
+        <button *ngFor="let filter of filterOptions" class="filter-pill" [class.active]="isFilterActive(filter)" (click)="filterProperties(filter)">{{ filter }}</button>
+        <button class="filter-pill-icon"><mat-icon>add</mat-icon></button>
+      </div>
+    </div>
+    <div class="properties-grid property-card-container" *ngIf="!loading; else loadingTemplate">
+      <mat-card *ngFor="let property of filteredProperties" class="property-card property-card-3d"
+                [routerLink]="['/visitor/properties']" [queryParams]="{ propertyId: property.id }">
+        <div class="property-image-wrapper">
+          <img *ngIf="property.images && property.images.length > 0" [src]="property.images[0]" [alt]="property.title" class="property-image" loading="lazy">
+          <img *ngIf="!property.images || property.images.length === 0" [src]="defaultPropertyImage" [alt]="property.title" class="property-image" loading="lazy">
+          <div class="property-badges" *ngIf="property.isFeatured || property.isExtended">
+            <span class="card-badge featured" *ngIf="property.isFeatured">Featured</span>
+            <span class="card-badge extended" *ngIf="property.isExtended">Extended</span>
+          </div>
+        </div>
+        <mat-card-content>
+          <div class="property-price">{{ property.price | currency }} /month</div>
+          <h3 class="property-title">{{ property.title }}</h3>
+          <p class="property-address">{{ property.address }}, {{ property.city }}, {{ property.state }}</p>
+          <div class="property-specs">
+            <div class="spec-item"><mat-icon>bed</mat-icon><span>{{ property.bedrooms }} Beds</span></div>
+            <div class="spec-item"><mat-icon>bathtub</mat-icon><span>{{ property.bathrooms }} Bath</span></div>
+            <div class="spec-item"><mat-icon>square_foot</mat-icon><span>{{ property.squareFeet }}m</span></div>
+          </div>
+          <a class="book-now-btn button-hover" (click)="$event.stopPropagation()" routerLink="/visitor/contact">Book Now</a>
+        </mat-card-content>
+      </mat-card>
+    </div>
+    <ng-template #loadingTemplate>
+      <div class="loading-state"><p>Loading properties...</p></div>
+    </ng-template>
+  </section>
+
+  <section class="testimonials-section" data-section>
+    <div class="section-header">
+      <h2 class="section-title">What Our Clients Say</h2>
+      <p class="section-subtitle">Real stories from people who found their home with us.</p>
+    </div>
+    <div class="testimonials-grid">
+      <mat-card *ngFor="let t of testimonials" class="testimonial-card">
+        <mat-card-content>
+          <img [src]="t.avatar" [alt]="t.name" class="testimonial-avatar" loading="lazy">
+          <div class="testimonial-stars">
+            <mat-icon *ngFor="let _ of [1,2,3,4,5]">star</mat-icon>
+          </div>
+          <p class="testimonial-text">"{{ t.text }}"</p>
+          <div class="testimonial-author">
+            <span class="testimonial-name">{{ t.name }}</span>
+            <span class="testimonial-role">{{ t.role }}</span>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </section>
+
+  <section class="partners-section trust-strip" data-section>
+    <div class="partners-content">
+      <div class="trust-item"><mat-icon>verified</mat-icon><span>Verified Listings</span></div>
+      <div class="trust-item"><mat-icon>shield</mat-icon><span>Secure Transactions</span></div>
+      <div class="trust-item"><mat-icon>support_agent</mat-icon><span>Expert Agents</span></div>
+      <div class="trust-item"><mat-icon>star</mat-icon><span>4.9 Rating</span></div>
+    </div>
+  </section>
+</div>

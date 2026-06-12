@@ -1,0 +1,77 @@
+<div class="page-wrap">
+  <div class="page-header">
+    <div class="page-header-text">
+      <h1 class="page-title">My Listings</h1>
+      <p class="page-subtitle">Manage your property listings</p>
+    </div>
+    <button class="btn-primary" routerLink="/dashboard/agent/properties/new" type="button" [disabled]="packageExpired">
+      <mat-icon>add</mat-icon>
+      Add Listing
+    </button>
+  </div>
+
+  <div *ngIf="packageExpired" class="warning-card">
+    <mat-icon class="warning-icon">warning</mat-icon>
+    <p>Package expired. Renew to add or edit listings.</p>
+  </div>
+
+  <div *ngIf="loading" class="skeleton-wrap skeleton-cards">
+    <div class="skeleton-listing-card" *ngFor="let i of [1,2,3,4,5,6]">
+      <div class="skeleton-listing-image"></div>
+      <div class="skeleton-listing-body">
+        <div class="skeleton-listing-line title"></div>
+        <div class="skeleton-listing-line price"></div>
+        <div class="skeleton-listing-line address"></div>
+        <div class="skeleton-listing-actions"></div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && listings.length === 0" class="empty-state">
+    <div class="empty-state-illustration">
+      <mat-icon class="empty-icon">home_work</mat-icon>
+    </div>
+    <h2>You have no active listings</h2>
+    <p>Add your first listing to get started and showcase properties to clients.</p>
+    <button class="btn-primary empty-state-cta" routerLink="/dashboard/agent/properties/new" type="button" [disabled]="packageExpired">
+      <mat-icon>add</mat-icon>
+      Add Listing
+    </button>
+  </div>
+
+  <div *ngIf="!loading && listings.length > 0" class="listings-grid">
+    <div *ngFor="let listing of listings" class="listing-card" [class.disabled]="isExpired(listing)">
+      <div class="listing-image" *ngIf="listing.images?.length">
+        <img [src]="listing.images[0]" [alt]="listing.title">
+      </div>
+      <div class="listing-image placeholder" *ngIf="!listing.images?.length">
+        <mat-icon>home</mat-icon>
+      </div>
+      <div class="listing-body">
+        <div class="badges-row">
+          <span class="badge" [ngClass]="statusClass(listing.status)">{{ statusLabel(listing.status) }}</span>
+          <span class="badge badge-extended" *ngIf="listing.isFeatured">Extended Ad</span>
+        </div>
+        <h3 class="listing-title">{{ listing.title }}</h3>
+        <p class="listing-price">{{ formatPrice(listing.price) }}</p>
+        <p class="listing-address">{{ listing.address }}, {{ listing.city }}, {{ listing.state }}</p>
+        <div class="card-actions">
+          <button class="btn-featured" type="button" (click)="toggleFeatured(listing)"
+            [disabled]="isExpired(listing) || (!listing.isFeatured && !canAddFeatured)"
+            [title]="listing.isFeatured ? 'Remove featured' : 'Make featured'">
+            <mat-icon>{{ listing.isFeatured ? 'star' : 'star_border' }}</mat-icon>
+            {{ listing.isFeatured ? 'Featured' : 'Feature' }}
+          </button>
+          <button class="btn-edit" type="button" [routerLink]="['/dashboard/agent/properties', listing.id, 'edit']" [disabled]="isExpired(listing)">
+            <mat-icon>edit</mat-icon>
+            Edit
+          </button>
+          <button class="btn-delete" type="button" (click)="deleteListing(listing)" [disabled]="isExpired(listing)">
+            <mat-icon>delete</mat-icon>
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

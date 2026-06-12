@@ -1,0 +1,19 @@
+<div class="news-container">
+  <section class="news-hero">
+    <h1 class="news-title">News & Updates</h1>
+    <p class="news-subtitle">Stay informed with the latest market trends, tips, and company news.</p>
+  </section>
+  <section class="news-list">
+    <mat-card *ngFor="let article of articles" class="news-card">
+      <div class="news-card-image">
+        <img [src]="article.image" [alt]="article.title" loading="lazy">
+      </div>
+      <mat-card-content>
+        <span class="news-date">{{ article.date }}</span>
+        <h2 class="news-card-title">{{ article.title }}</h2>
+        <p class="news-excerpt">{{ article.excerpt }}</p>
+        <a routerLink="/visitor/news" class="read-more-btn" [queryParams]="{ id: article.id }">Read More</a>
+      </mat-card-content>
+    </mat-card>
+  </section>
+</div>

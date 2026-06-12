@@ -1,0 +1,22 @@
+<div class="admin-login-page">
+  <div class="login-card">
+    <h1 class="login-title">Admin Login</h1>
+    <p class="login-subtitle">Sign in to access the admin panel</p>
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="login-form">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email" type="email" placeholder="admin@realtors.com">
+        <mat-icon matSuffix>email</mat-icon>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Password</mat-label>
+        <input matInput formControlName="password" type="password">
+        <mat-icon matSuffix>lock</mat-icon>
+      </mat-form-field>
+      <p class="error-msg" *ngIf="error">{{ error }}</p>
+      <button type="submit" class="submit-btn" [disabled]="loading">
+        {{ loading ? 'Signing in...' : 'Login as Admin' }}
+      </button>
+    </form>
+  </div>
+</div>

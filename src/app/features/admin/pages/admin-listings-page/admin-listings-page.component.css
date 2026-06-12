@@ -1,0 +1,38 @@
+.admin-page { max-width: 1280px; margin: 0 auto; }
+.page-title { font-size: 28px; font-weight: 700; color: #020617; margin: 0 0 24px 0; }
+.filters-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-bottom: 20px; }
+.filters-row .filter-field { width: 180px; }
+.filters-row mat-form-field ::ng-deep .mat-mdc-text-field-wrapper { background: #FFF; border-radius: 12px; }
+.filters-row mat-form-field ::ng-deep .mat-mdc-form-field-subscript-wrapper { display: none; }
+.table-card {
+  background-color: #FFFFFF;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th, .data-table td { padding: 16px 20px; text-align: left; border-bottom: 1px solid #E2E8F0; }
+.data-table th { font-size: 12px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.05em; background: #F8FAFC; }
+.data-table td { font-size: 14px; color: #020617; }
+.title-cell { font-weight: 600; }
+.status-badge { display: inline-block; padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; }
+.status-badge.approved { background: #DCFCE7; color: #166534; }
+.status-badge.pending { background: #FEF3C7; color: #92400E; }
+.status-badge.rejected { background: #FEE2E2; color: #991B1B; }
+.status-badge.expired { background: #E2E8F0; color: #64748B; }
+.toggle-btn { padding: 6px 12px; border: 1px solid #E2E8F0; background: #FFF; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
+.toggle-btn.active { background: #000; color: #FFF; border-color: #000; }
+.actions-cell { display: flex; gap: 8px; }
+.icon-btn { width: 36px; height: 36px; border: none; background: #F8FAFC; border-radius: 10px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.icon-btn mat-icon { font-size: 20px; width: 20px; height: 20px; color: #64748B; }
+.icon-btn:hover { background: #E2E8F0; }
+.icon-btn mat-icon { color: #020617; }
+.empty-state { padding: 48px; text-align: center; color: #64748B; }
+.empty-state mat-icon { font-size: 48px; width: 48px; height: 48px; margin-bottom: 16px; opacity: 0.5; }
+.skeleton-table { height: 300px; background: linear-gradient(90deg, #E2E8F0 25%, #F1F5F9 50%, #E2E8F0 75%); background-size: 200% 100%; animation: skeleton 1.2s ease-in-out infinite; border-radius: 16px; }
+@keyframes skeleton { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 24px; }
+.modal-card { background: #FFF; border-radius: 16px; box-shadow: 0 4px 24px rgba(0,0,0,0.08); padding: 32px; max-width: 480px; width: 100%; position: relative; }
+.modal-close { position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border: none; background: #F8FAFC; border-radius: 10px; cursor: pointer; }
+.modal-card h2 { font-size: 20px; font-weight: 700; color: #020617; margin: 0 0 20px 0; }
+.modal-card p { font-size: 14px; color: #64748B; margin: 0 0 12px 0; }

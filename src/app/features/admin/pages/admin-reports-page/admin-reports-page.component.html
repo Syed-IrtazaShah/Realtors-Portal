@@ -1,0 +1,42 @@
+<div class="admin-page">
+  <h1 class="page-title">Reports</h1>
+  <div class="filters-row">
+    <mat-form-field appearance="outline"><mat-label>From</mat-label><input matInput type="date" [(ngModel)]="dateFrom"></mat-form-field>
+    <mat-form-field appearance="outline"><mat-label>To</mat-label><input matInput type="date" [(ngModel)]="dateTo"></mat-form-field>
+    <button type="button" class="primary-btn" (click)="exportCSV()">Export CSV</button>
+    <button type="button" class="secondary-btn" (click)="exportPDF()">Export PDF</button>
+  </div>
+  <div class="stats-row" *ngIf="!loading">
+    <div class="stat-card"><span class="stat-label">Payments today</span><span class="stat-value">{{ paymentsToday }}</span></div>
+    <div class="stat-card"><span class="stat-label">Total revenue</span><span class="stat-value">{{ formatCurrency(totalRevenue) }}</span></div>
+  </div>
+  <div class="table-card" *ngIf="!loading">
+    <h3 class="table-heading">Payment history</h3>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Transaction ID</th>
+          <th>Date</th>
+          <th>Buyer</th>
+          <th>Amount</th>
+          <th>Method</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of filteredPayments">
+          <td>{{ p.transactionId }}</td>
+          <td>{{ formatDate(p.date) }}</td>
+          <td>{{ p.buyerName || '-' }}</td>
+          <td>{{ formatCurrency(p.amount) }}</td>
+          <td>{{ p.method }}</td>
+          <td><span class="status-badge" [class]="p.status">{{ p.status }}</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="empty-state" *ngIf="filteredPayments.length === 0">
+      <mat-icon>receipt_long</mat-icon>
+      <p>No payments in this range.</p>
+    </div>
+  </div>
+</div>

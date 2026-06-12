@@ -1,0 +1,20 @@
+<div class="admin-page">
+  <h1 class="page-title">Locations</h1>
+  <div class="toolbar">
+    <mat-form-field appearance="outline" class="search-field"><mat-label>Search</mat-label><input matInput [(ngModel)]="search" placeholder="Name"></mat-form-field>
+  </div>
+  <div class="table-card" *ngIf="!loading">
+    <table class="data-table">
+      <thead><tr><th>Name</th><th>Type</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let n of filtered">
+          <td class="title-cell">{{ n.name }}</td>
+          <td>{{ typeLabel(n.type) }}</td>
+          <td><span class="status-badge" [class.inactive]="!n.active">{{ n.active ? 'Active' : 'Inactive' }}</span></td>
+          <td><button type="button" class="icon-btn" (click)="setActive(n, !n.active)"><mat-icon>{{ n.active ? 'toggle_on' : 'toggle_off' }}</mat-icon></button></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="empty-state" *ngIf="filtered.length === 0"><p>No locations found.</p></div>
+  </div>
+</div>

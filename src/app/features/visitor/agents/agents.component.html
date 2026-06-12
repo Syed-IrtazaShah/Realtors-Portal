@@ -1,0 +1,168 @@
+<div class="agents-container">
+  <!-- 1. HERO SECTION -->
+  <section class="hero-section">
+    <div class="hero-wrapper">
+      <div class="hero-text">
+        <h1 class="hero-headline">Meet Our Trusted Real Estate Experts</h1>
+        <p class="hero-subtext">Connect with verified local agents who are ready to guide you every step of the way.</p>
+      </div>
+      <div class="hero-image-wrap">
+        <img [src]="heroImage" alt="" role="presentation" loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. SEARCH & FILTER BAR -->
+  <section class="search-section">
+    <div class="search-card">
+      <div class="search-filters">
+        <mat-form-field appearance="outline" class="search-field">
+          <mat-label>Search by agent name</mat-label>
+          <input matInput [(ngModel)]="searchQuery" (ngModelChange)="onSearchChange()" placeholder="Name or specialization">
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>City</mat-label>
+          <mat-select [(ngModel)]="cityFilter" (ngModelChange)="onCityChange()">
+            <mat-option [value]="">All Cities</mat-option>
+            <mat-option *ngFor="let city of cities" [value]="city">{{ city }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <button type="button" class="clear-filters-btn" (click)="clearFilters()">Clear filters</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. AGENTS GRID -->
+  <section class="agents-section">
+    <div class="agents-header">
+      <h2 class="agents-title">Our Agents</h2>
+      <p class="agents-count">{{ filteredAgents.length }} {{ filteredAgents.length === 1 ? 'agent' : 'agents' }} found</p>
+    </div>
+    <div class="agents-grid" *ngIf="filteredAgents.length > 0; else emptyState">
+      <article *ngFor="let agent of filteredAgents" class="agent-card agent-card-3d" (click)="goToContactPage()" role="button" tabindex="0" (keydown.enter)="goToContactPage()" (keydown.space)="goToContactPage(); $event.preventDefault()">
+        <div class="agent-image-wrapper">
+          <img [src]="agent.image" [alt]="agent.name" class="agent-image" loading="lazy">
+          <span class="agent-rating-badge"><mat-icon>star</mat-icon> {{ getAgentRating(agent) }}</span>
+          <div class="agent-card-badges" *ngIf="agent.isFeatured || agent.isExtended">
+            <span class="agent-badge featured" *ngIf="agent.isFeatured">Featured</span>
+            <span class="agent-badge extended" *ngIf="agent.isExtended">Extended</span>
+          </div>
+        </div>
+        <div class="agent-card-body">
+          <h3 class="agent-name">{{ agent.name }}</h3>
+          <p class="agent-city" *ngIf="agent.city">{{ agent.city }}, {{ agent.region }}</p>
+          <p class="agent-role">{{ agent.role }}</p>
+          <p class="agent-listings" *ngIf="agent.listingsCount != null">{{ agent.listingsCount }} listings</p>
+          <div class="agent-actions">
+            <button type="button" class="contact-btn" (click)="openContact(agent); $event.stopPropagation()">Contact Agent</button>
+            <button type="button" class="view-profile-btn" (click)="openProfile(agent); $event.stopPropagation()">View Profile</button>
+          </div>
+        </div>
+      </article>
+    </div>
+    <ng-template #emptyState>
+      <div class="empty-state">
+        <mat-icon class="empty-icon">person_off</mat-icon>
+        <h3>No Agents Found</h3>
+        <p>Try adjusting your search or filters.</p>
+      </div>
+    </ng-template>
+  </section>
+
+  <!-- 4. TRUST & VALUE STRIP -->
+  <section class="trust-strip">
+    <div class="trust-strip-inner">
+      <div class="trust-item" *ngFor="let item of trustStripItems">
+        <mat-icon class="trust-icon">{{ item.icon }}</mat-icon>
+        <span class="trust-label">{{ item.label }}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FIND AGENT CTA -->
+  <section class="find-agent-cta">
+    <div class="find-agent-inner">
+      <h2 class="find-agent-heading">Find an Agent Near You</h2>
+      <p class="find-agent-body">Get in touch and we’ll connect you with a local expert who can help with buying, selling, or renting.</p>
+      <a routerLink="/visitor/contact" class="find-agent-btn button-hover">Contact Us</a>
+    </div>
+  </section>
+</div>
+
+<!-- PROFILE MODAL -->
+<div class="modal-overlay modal-overlay-visible" *ngIf="showProfileModal && selectedAgent" (click)="closeProfileModal()">
+  <div class="profile-modal contact-modal-visible" (click)="$event.stopPropagation()">
+    <button type="button" class="modal-close" (click)="closeProfileModal()" aria-label="Close">
+      <mat-icon>close</mat-icon>
+    </button>
+    <div class="profile-modal-body">
+      <div class="profile-header">
+        <img [src]="selectedAgent.image" [alt]="selectedAgent.name" class="profile-avatar">
+        <div class="profile-info">
+          <h2>{{ selectedAgent.name }}</h2>
+          <p class="profile-role">{{ selectedAgent.role }}</p>
+          <p class="profile-spec">{{ selectedAgent.specialization }}</p>
+          <p class="profile-location" *ngIf="selectedAgent.city">
+            <mat-icon>location_on</mat-icon>
+            {{ selectedAgent.city }}, {{ selectedAgent.region }}
+          </p>
+          <p class="profile-listings" *ngIf="selectedAgent.listingsCount != null">{{ selectedAgent.listingsCount }} active listings</p>
+        </div>
+      </div>
+      <div class="profile-details">
+        <p *ngIf="!selectedAgent.hideEmail"><strong>Email</strong> <a [href]="'mailto:' + selectedAgent.email">{{ selectedAgent.email }}</a></p>
+        <p *ngIf="selectedAgent.hideEmail && selectedAgent.contactFormOnly"><strong>Contact</strong> Use the form below to reach this agent.</p>
+        <p><strong>Phone</strong> <a [href]="'tel:' + selectedAgent.phone">{{ selectedAgent.phone }}</a></p>
+        <p><strong>Address</strong> {{ selectedAgent.address }}</p>
+      </div>
+      <div class="profile-listings-section">
+        <h3>Listings</h3>
+        <p class="muted">Agent listings will appear here. Browse <a routerLink="/visitor/properties" (click)="closeProfileModal()">all properties</a> in the meantime.</p>
+      </div>
+      <div class="profile-actions">
+        <button type="button" class="profile-cta-btn" (click)="openContact(selectedAgent); closeProfileModal()">Contact Agent</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT MODAL -->
+<div class="modal-overlay modal-overlay-visible" *ngIf="showContactModal && selectedAgent" (click)="closeContactModal()">
+  <div class="contact-modal contact-modal-visible" (click)="$event.stopPropagation()">
+    <button type="button" class="modal-close" (click)="closeContactModal()" aria-label="Close">
+      <mat-icon>close</mat-icon>
+    </button>
+    <div class="contact-modal-body">
+      <h2>Contact {{ selectedAgent.name }}</h2>
+      <p class="contact-subtitle">Send a message and we'll get back to you soon.</p>
+      <div class="contact-success" *ngIf="contactSent">
+        <mat-icon>check_circle</mat-icon>
+        <p>Message sent successfully! We'll be in touch soon.</p>
+      </div>
+      <form *ngIf="!contactSent" class="contact-form" (ngSubmit)="submitContact()">
+        <p class="contact-form-error" *ngIf="contactError">{{ contactError }}</p>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Your Name</mat-label>
+          <input matInput [(ngModel)]="contactName" name="contactName" required>
+          <mat-error *ngIf="contactSubmitted && !contactName?.trim()">Name is required</mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Your Email</mat-label>
+          <input matInput type="email" [(ngModel)]="contactEmail" name="contactEmail" required>
+          <mat-error *ngIf="contactSubmitted && contactEmail && !contactEmailValid">Enter a valid email address</mat-error>
+          <mat-error *ngIf="contactSubmitted && !contactEmail?.trim()">Email is required</mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Message</mat-label>
+          <textarea matInput [(ngModel)]="contactMessage" name="contactMessage" rows="4" required></textarea>
+          <mat-error *ngIf="contactSubmitted && !contactMessage?.trim()">Message is required</mat-error>
+        </mat-form-field>
+        <div class="contact-form-actions">
+          <button type="button" class="cancel-btn" (click)="closeContactModal()">Cancel</button>
+          <button type="submit" class="submit-btn">Send Message</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

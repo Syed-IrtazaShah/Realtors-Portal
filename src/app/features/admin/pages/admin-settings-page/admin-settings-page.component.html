@@ -1,0 +1,44 @@
+<div class="admin-page">
+  <h1 class="page-title">System Settings</h1>
+  <div class="settings-card" *ngIf="settings; else loadingSettings">
+    <h2 class="section-title">General</h2>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Currency symbol</mat-label>
+      <mat-select [(ngModel)]="settings.currencySymbol">
+        <mat-option *ngFor="let c of currencyOptions" [value]="c.value">{{ c.label }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Ads per page</mat-label>
+      <input matInput type="number" [(ngModel)]="settings.adsPerPage" min="1">
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Images per listing</mat-label>
+      <input matInput type="number" [(ngModel)]="settings.imagesPerListing" min="1">
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Auto expiry duration (days)</mat-label>
+      <input matInput type="number" [(ngModel)]="settings.adExpirationDays" min="1">
+    </mat-form-field>
+    <div class="toggle-row"><span>Featured ads enabled</span><mat-slide-toggle [(ngModel)]="settings.featuredAdsEnabled"></mat-slide-toggle></div>
+    <div class="toggle-row"><span>Extended ads enabled</span><mat-slide-toggle [(ngModel)]="settings.extendedAdsEnabled"></mat-slide-toggle></div>
+
+    <h2 class="section-title">PayPal Settings</h2>
+    <p class="section-desc">Frontend-only configuration. Backend will use these when integrating live payments.</p>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Client ID</mat-label>
+      <input matInput [(ngModel)]="settings.paypalClientId" placeholder="Demo or live client ID">
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Secret (masked)</mat-label>
+      <input matInput [(ngModel)]="settings.paypalSecretMasked" type="password" placeholder="••••••••">
+    </mat-form-field>
+    <div class="toggle-row"><span>Sandbox mode</span><mat-slide-toggle [(ngModel)]="settings.paypalSandbox"></mat-slide-toggle></div>
+
+    <div class="actions-row">
+      <p class="saved-msg" *ngIf="saved">Settings saved.</p>
+      <button type="button" class="primary-btn" (click)="save()">Save Settings</button>
+    </div>
+  </div>
+  <ng-template #loadingSettings><div class="skeleton-card"></div></ng-template>
+</div>

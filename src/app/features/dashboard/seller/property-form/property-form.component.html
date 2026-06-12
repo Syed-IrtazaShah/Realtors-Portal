@@ -1,0 +1,108 @@
+<div class="form-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>{{ propertyId ? 'Edit Property' : 'Create New Property' }}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div *ngIf="!propertyId && (!canAddListing || packageExpired)" class="limit-warning">
+        <mat-icon>warning</mat-icon>
+        <span *ngIf="packageExpired">Package expired. Renew to add listings.</span>
+        <span *ngIf="!packageExpired && !canAddListing">Listing limit reached. Upgrade or renew your package.</span>
+      </div>
+      <form [formGroup]="propertyForm" (ngSubmit)="onSubmit()">
+        <div class="form-section">
+          <h3>Basic Information</h3>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Title</mat-label>
+            <input matInput formControlName="title" required>
+            <mat-error *ngIf="propertyForm.get('title')?.hasError('required')">Title is required</mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Description</mat-label>
+            <textarea matInput formControlName="description" rows="4" required></textarea>
+            <mat-error *ngIf="propertyForm.get('description')?.hasError('required')">Description is required</mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Price</mat-label>
+            <input matInput type="number" formControlName="price" required>
+            <mat-error *ngIf="propertyForm.get('price')?.hasError('required')">Price is required</mat-error>
+          </mat-form-field>
+        </div>
+        <div class="form-section">
+          <h3>Location</h3>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Address</mat-label>
+            <input matInput formControlName="address" required>
+          </mat-form-field>
+          <div class="form-row">
+            <mat-form-field appearance="outline">
+              <mat-label>City</mat-label>
+              <input matInput formControlName="city" required>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>State</mat-label>
+              <input matInput formControlName="state" required>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Zip Code</mat-label>
+              <input matInput formControlName="zipCode" required>
+            </mat-form-field>
+          </div>
+        </div>
+        <div class="form-section">
+          <h3>Property Details</h3>
+          <div class="form-row">
+            <mat-form-field appearance="outline">
+              <mat-label>Bedrooms</mat-label>
+              <input matInput type="number" formControlName="bedrooms" required>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Bathrooms</mat-label>
+              <input matInput type="number" formControlName="bathrooms" required>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Square Feet</mat-label>
+              <input matInput type="number" formControlName="squareFeet" required>
+            </mat-form-field>
+          </div>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Property Type</mat-label>
+            <input matInput formControlName="propertyType" required>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Category</mat-label>
+            <mat-select formControlName="categoryId" required>
+              <mat-option *ngFor="let cat of categories" [value]="cat.id">{{ cat.name }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Location</mat-label>
+            <mat-select formControlName="locationId" required>
+              <mat-option *ngFor="let loc of locations" [value]="loc.id">{{ loc.name }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="form-section">
+          <h3>Images</h3>
+          <p class="image-limit">Up to {{ maxImages }} images ({{ previewUrls.length }} selected). Max {{ maxImageSizeMb }}MB per file. Accepted: JPEG, PNG, WebP. Images will be auto-optimized.</p>
+          <input type="file" multiple [attr.accept]="acceptedImageTypes" (change)="onFileSelected($event)" [disabled]="previewUrls.length >= maxImages">
+          <div class="preview-gallery" *ngIf="previewUrls.length">
+            <div class="preview-item" *ngFor="let url of previewUrls; let i = index">
+              <img [src]="url" alt="Preview">
+              <button type="button" class="remove-preview" (click)="removeImage(i)" aria-label="Remove">
+                <mat-icon>close</mat-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button mat-button type="button" routerLink="/dashboard/seller/listings">Cancel</button>
+          <button mat-raised-button color="primary" type="submit"
+            [disabled]="loading || (!propertyId && (!canAddListing || packageExpired))">
+            {{ loading ? 'Saving...' : (propertyId ? 'Update' : 'Create') }}
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

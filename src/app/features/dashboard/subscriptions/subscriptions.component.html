@@ -1,0 +1,41 @@
+<div class="subscriptions-page">
+  <h1 class="page-title">Subscription Packages</h1>
+  <p class="page-subtitle">Choose a plan and subscribe</p>
+
+  <div class="loading-wrap" *ngIf="loading">
+    <mat-spinner diameter="40"></mat-spinner>
+    <p>Loading packages...</p>
+  </div>
+
+  <div class="packages-grid" *ngIf="!loading && packages.length">
+    <div *ngFor="let pkg of packages" class="plan-card glass-card card-hover-3d">
+      <h3 class="plan-name">{{ pkg.name }}</h3>
+      <p class="plan-price">{{ formatPrice(pkg.price) }}</p>
+      <p class="plan-desc" *ngIf="pkg.description">{{ pkg.description }}</p>
+      <ul class="plan-features" *ngIf="pkg.maxListings != null">
+        <li>{{ pkg.maxListings }} listings</li>
+        <li *ngIf="pkg.durationDays">{{ pkg.durationDays }} days</li>
+      </ul>
+      <button mat-raised-button class="btn-select" type="button"
+        [disabled]="subscribing"
+        (click)="selectedPackageId = pkg.id; subscribe()">
+        {{ subscribing && selectedPackageId === pkg.id ? 'Subscribing...' : 'Subscribe' }}
+      </button>
+    </div>
+  </div>
+
+  <div class="subscribe-form glass-card" *ngIf="!loading && packages.length">
+    <h2 class="form-title">Subscribe to a package</h2>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Package</mat-label>
+      <mat-select [(ngModel)]="selectedPackageId" name="package">
+        <mat-option *ngFor="let p of packages" [value]="p.id">{{ p.name }} - {{ formatPrice(p.price) }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <button mat-raised-button color="primary" type="button" (click)="subscribe()" [disabled]="subscribing || selectedPackageId == null">
+      {{ subscribing ? 'Subscribing...' : 'Subscribe' }}
+    </button>
+  </div>
+
+  <p *ngIf="!loading && !packages.length" class="empty-msg">No packages available.</p>
+</div>

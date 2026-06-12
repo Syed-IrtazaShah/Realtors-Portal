@@ -1,0 +1,122 @@
+.app-footer {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-top: 1px solid rgba(148, 163, 184, 0.3);
+  padding: 48px 24px 32px;
+  margin-top: auto;
+  box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 24px;
+}
+
+.footer-logo-icon {
+  font-size: 26px;
+  width: 26px;
+  height: 26px;
+  color: #0F766E;
+}
+
+.footer-logo-text {
+  font-size: 20px;
+  font-weight: 700;
+  color: #020617;
+  letter-spacing: -0.02em;
+}
+
+.footer-tagline {
+  font-size: 14px;
+  color: #64748B;
+  margin: 0;
+  font-weight: 400;
+  max-width: 320px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
+  margin-bottom: 22px;
+}
+
+.footer-links a {
+  color: #64748B;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  position: relative;
+  padding-bottom: 2px;
+  transition: color 0.25s ease;
+}
+
+.footer-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background-color: #0F766E;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s ease;
+}
+
+.footer-links a:hover {
+  color: #020617;
+}
+
+.footer-links a:hover::after {
+  transform: scaleX(1);
+}
+
+.footer-social {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.social-link {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background-color: #E5E7EB;
+  color: #020617;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.social-link mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.social-link:hover {
+  background-color: #020617;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.footer-copy {
+  font-size: 13px;
+  color: #94A3B8;
+  margin: 0;
+  font-weight: 400;
+}

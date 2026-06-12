@@ -1,0 +1,36 @@
+<div class="search-container">
+  <section class="search-hero">
+    <h1 class="search-title">Find Your Perfect Home</h1>
+    <p class="search-subtitle">Search by location, property type, and budget. We'll show you the best matches.</p>
+  </section>
+  <section class="search-form-section">
+    <mat-card class="search-card">
+      <mat-card-content>
+        <form [formGroup]="searchForm" (ngSubmit)="onSearch()" class="search-form">
+          <mat-form-field appearance="outline" class="search-field">
+            <mat-label>Location</mat-label>
+            <input matInput formControlName="location" placeholder="City or area">
+            <mat-icon matSuffix>location_on</mat-icon>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="search-field">
+            <mat-label>Property Type</mat-label>
+            <mat-select formControlName="propertyType">
+              <mat-option value="">All Types</mat-option>
+              <mat-option value="House">House</mat-option>
+              <mat-option value="Apartment">Apartment</mat-option>
+              <mat-option value="Villa">Villa</mat-option>
+              <mat-option value="Studio">Studio</mat-option>
+            </mat-select>
+            <mat-icon matSuffix>home</mat-icon>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="search-field">
+            <mat-label>Budget (min)</mat-label>
+            <input matInput type="number" formControlName="budget" placeholder="Min price">
+            <mat-icon matSuffix>attach_money</mat-icon>
+          </mat-form-field>
+          <button mat-raised-button type="submit" class="search-btn">Search Now</button>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  </section>
+</div>

@@ -1,0 +1,56 @@
+<mat-toolbar class="custom-navbar">
+  <div class="navbar-logo" routerLink="/visitor/home">
+    <mat-icon class="logo-icon">home</mat-icon>
+    <span class="logo-text">EstateFlow</span>
+  </div>
+
+  <button type="button" class="navbar-hamburger" aria-label="Toggle menu" (click)="toggleMenu()" *ngIf="!menuOpen">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <button type="button" class="navbar-hamburger navbar-hamburger-close" aria-label="Close menu" (click)="toggleMenu()" *ngIf="menuOpen">
+    <mat-icon>close</mat-icon>
+  </button>
+
+  <div class="navbar-spacer"></div>
+
+  <nav class="navbar-menu" [class.menu-open]="menuOpen">
+    <button mat-button routerLink="/visitor/home" routerLinkActive="active" (click)="closeMenu()">Home</button>
+    <button mat-button routerLink="/visitor/about-us" routerLinkActive="active" (click)="closeMenu()">About Us</button>
+    <button mat-button routerLink="/visitor/properties" routerLinkActive="active" (click)="closeMenu()">Properties</button>
+    <button mat-button routerLink="/visitor/agents" routerLinkActive="active" (click)="closeMenu()">Agents</button>
+    <button mat-button routerLink="/visitor/news" routerLinkActive="active" (click)="closeMenu()">News</button>
+    <button mat-button routerLink="/visitor/faq" routerLinkActive="active" (click)="closeMenu()">FAQ</button>
+    <button mat-button routerLink="/visitor/contact" routerLinkActive="active" (click)="closeMenu()">Contact</button>
+  </nav>
+
+  <div class="navbar-spacer"></div>
+
+  <div class="navbar-actions-wrap">
+    <div class="navbar-actions">
+      <ng-container *ngIf="!user; else authenticated">
+        <a class="nav-cta-btn" routerLink="/visitor/properties">Explore Properties</a>
+        <a class="nav-link-btn" routerLink="/auth/login" (click)="closeMenu()">Login</a>
+        <a class="nav-link-btn nav-link-btn-primary" routerLink="/auth/register" (click)="closeMenu()">Register</a>
+      </ng-container>
+
+      <ng-template #authenticated>
+        <a class="nav-cta-btn" routerLink="/visitor/properties">Explore Properties</a>
+        <a class="nav-link-btn" [routerLink]="getDashboardRoute()" (click)="closeMenu()">Dashboard</a>
+        <button mat-icon-button class="nav-account-btn" [matMenuTriggerFor]="menu" aria-label="Account menu">
+          <mat-icon>account_circle</mat-icon>
+        </button>
+        <mat-menu #menu="matMenu">
+          <div class="user-info">
+            <p><strong>{{ getDisplayName() }}</strong></p>
+            <p class="role">{{ user?.role }}</p>
+          </div>
+          <mat-divider></mat-divider>
+          <button mat-menu-item (click)="logout()">
+            <mat-icon>logout</mat-icon>
+            <span>Logout</span>
+          </button>
+        </mat-menu>
+      </ng-template>
+    </div>
+  </div>
+</mat-toolbar>

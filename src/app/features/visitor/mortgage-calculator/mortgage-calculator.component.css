@@ -1,0 +1,189 @@
+.mortgage-calc {
+  max-width: 580px;
+  margin: 0 auto;
+  background: #FFFFFF;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(148, 163, 184, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  padding: 40px 40px 36px;
+  transition: box-shadow 0.3s ease;
+}
+
+.mortgage-calc:hover {
+  box-shadow: 0 12px 40px rgba(15, 23, 42, 0.1), 0 0 0 1px rgba(142, 182, 155, 0.15);
+}
+
+.mortgage-calc-header {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 2px solid rgba(142, 182, 155, 0.2);
+  position: relative;
+}
+
+.mortgage-calc-header::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 64px;
+  height: 2px;
+  background: linear-gradient(90deg, #8EB69B, #0F766E);
+  border-radius: 1px;
+}
+
+.mortgage-calc-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: #020617;
+  margin: 0 0 8px 0;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+
+.mortgage-calc-subtitle {
+  font-size: 15px;
+  color: #64748B;
+  margin: 0;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.mortgage-calc-form {
+  display: block;
+}
+
+.mortgage-calc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.mortgage-field {
+  width: 100%;
+  margin: 0;
+}
+
+.mortgage-field ::ng-deep .mat-mdc-text-field-wrapper {
+  background-color: #F8FAFC;
+  border-radius: 12px;
+}
+
+.mortgage-field ::ng-deep .mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}
+
+.mortgage-field ::ng-deep .mdc-notched-outline .mdc-notched-outline__leading,
+.mortgage-field ::ng-deep .mdc-notched-outline .mdc-notched-outline__notch,
+.mortgage-field ::ng-deep .mdc-notched-outline .mdc-notched-outline__trailing {
+  border-color: rgba(148, 163, 184, 0.22);
+}
+
+.mortgage-field.mat-focused ::ng-deep .mdc-notched-outline .mdc-notched-outline__leading,
+.mortgage-field.mat-focused ::ng-deep .mdc-notched-outline .mdc-notched-outline__notch,
+.mortgage-field.mat-focused ::ng-deep .mdc-notched-outline .mdc-notched-outline__trailing {
+  border-color: #8EB69B;
+  border-width: 2px;
+}
+
+.field-prefix,
+.field-suffix {
+  color: #64748B;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mortgage-calc-results {
+  background: linear-gradient(135deg, #F8FAFC 0%, rgba(142, 182, 155, 0.06) 100%);
+  border-radius: 16px;
+  padding: 24px 28px;
+  border: 1px solid rgba(142, 182, 155, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.mortgage-calc-results::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, #8EB69B, #0F766E);
+  border-radius: 4px 0 0 4px;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.result-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.result-row:first-child {
+  padding-top: 0;
+}
+
+.result-primary {
+  padding-top: 0;
+  padding-bottom: 20px;
+  margin-bottom: 12px;
+  border-bottom: 2px solid rgba(142, 182, 155, 0.25);
+}
+
+.result-primary .result-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: #020617;
+}
+
+.result-primary .result-value {
+  font-size: 28px;
+  font-weight: 800;
+  color: #0F766E;
+  letter-spacing: -0.02em;
+}
+
+.result-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #64748B;
+}
+
+.result-value {
+  font-size: 17px;
+  font-weight: 700;
+  color: #020617;
+}
+
+@media (max-width: 600px) {
+  .mortgage-calc {
+    padding: 28px 24px 24px;
+    border-radius: 16px;
+  }
+
+  .mortgage-calc-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-bottom: 28px;
+  }
+
+  .mortgage-calc-title {
+    font-size: 22px;
+  }
+
+  .mortgage-calc-header {
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+  }
+
+  .result-primary .result-value {
+    font-size: 24px;
+  }
+}

@@ -1,0 +1,70 @@
+<div class="admin-page">
+  <h1 class="page-title">Dashboard</h1>
+  <div class="stats-grid" *ngIf="stats; else loadingStats">
+    <div class="stat-card">
+      <span class="stat-label">Payments today</span>
+      <span class="stat-value">{{ formatCurrency(stats.paymentsToday) }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Total payments</span>
+      <span class="stat-value">{{ formatCurrency(stats.totalPayments) }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Total listings</span>
+      <span class="stat-value">{{ stats.totalListings }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Approved listings</span>
+      <span class="stat-value">{{ stats.approvedListings }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Pending listings</span>
+      <span class="stat-value">{{ stats.pendingListings }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Total categories</span>
+      <span class="stat-value">{{ stats.totalCategories }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Total agents</span>
+      <span class="stat-value">{{ stats.totalAgents }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Private sellers</span>
+      <span class="stat-value">{{ stats.totalSellers }}</span>
+    </div>
+  </div>
+  <ng-template #loadingStats>
+    <div class="skeleton-grid">
+      <div class="skeleton-card" *ngFor="let i of [1,2,3,4,5,6,7,8]"></div>
+    </div>
+  </ng-template>
+  <div class="charts-row">
+    <div class="chart-card">
+      <h3 class="chart-title">Listings by status</h3>
+      <div class="pie-chart" *ngIf="listingsByStatus.length" [style.background]="getPieBackground()"></div>
+      <div class="pie-legend">
+        <span *ngFor="let d of listingsByStatus" class="legend-item">{{ d.label }}: {{ d.value }}</span>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3 class="chart-title">Payments over time</h3>
+      <div class="bar-chart">
+        <div class="bar-item" *ngFor="let d of paymentsOverTime">
+          <div class="bar-fill" [style.height.%]="(d.value / 7000) * 100"></div>
+          <span class="bar-label">{{ d.label }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3 class="chart-title">Members distribution</h3>
+      <div class="bar-chart bar-horizontal">
+        <div class="bar-item" *ngFor="let d of membersDistribution">
+          <span class="bar-label">{{ d.label }}</span>
+          <div class="bar-fill" [style.width.%]="(d.value / 250) * 100"></div>
+          <span class="bar-value">{{ d.value }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

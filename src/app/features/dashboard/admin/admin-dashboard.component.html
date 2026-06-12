@@ -1,0 +1,144 @@
+<div class="page-wrap">
+  <div class="page-header">
+    <div class="page-header-text">
+      <h1 class="page-title">Admin Dashboard</h1>
+      <p class="page-subtitle">Manage categories, locations, users, and pending listings.</p>
+    </div>
+  </div>
+
+  <div *ngIf="statsLoading" class="skeleton-wrap">
+    <div class="skeleton-card" *ngFor="let i of [1,2,3,4]"></div>
+  </div>
+
+  <div *ngIf="!statsLoading" class="stats-grid">
+    <div class="stat-card">
+      <mat-icon class="stat-icon">people</mat-icon>
+      <div class="stat-body">
+        <span class="stat-value">{{ totalUsers }}</span>
+        <span class="stat-label">Total Users</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <mat-icon class="stat-icon">home_work</mat-icon>
+      <div class="stat-body">
+        <span class="stat-value">{{ totalListings }}</span>
+        <span class="stat-label">Total Listings</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <mat-icon class="stat-icon">schedule</mat-icon>
+      <div class="stat-body">
+        <span class="stat-value">{{ pendingListings.length }}</span>
+        <span class="stat-label">Pending Listings</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <mat-icon class="stat-icon">category</mat-icon>
+      <div class="stat-body">
+        <span class="stat-value">{{ categories.length }}</span>
+        <span class="stat-label">Categories</span>
+      </div>
+    </div>
+  </div>
+
+  <mat-tab-group class="admin-tabs" [(selectedIndex)]="selectedTab" animationDuration="300ms">
+    <mat-tab label="Categories">
+      <div class="tab-content">
+        <div class="section-header">
+          <h2>Manage Categories</h2>
+          <button type="button" class="btn-primary">
+            <mat-icon>add</mat-icon>
+            Add Category
+          </button>
+        </div>
+        <div class="admin-table-wrap">
+          <app-data-table
+            [columns]="categoryColumns"
+            [data]="categories"
+            [showActions]="true"
+            (edit)="onEditCategory($event)"
+            (delete)="onDeleteCategory($event)">
+          </app-data-table>
+        </div>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Locations">
+      <div class="tab-content">
+        <div class="section-header">
+          <h2>Manage Locations</h2>
+          <button type="button" class="btn-primary">
+            <mat-icon>add</mat-icon>
+            Add Location
+          </button>
+        </div>
+        <div class="admin-table-wrap">
+          <app-data-table
+            [columns]="locationColumns"
+            [data]="locations"
+            [showActions]="true"
+            (edit)="onEditLocation($event)"
+            (delete)="onDeleteLocation($event)">
+          </app-data-table>
+        </div>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Users">
+      <div class="tab-content">
+        <div class="section-header">
+          <h2>Manage Users</h2>
+        </div>
+        <div class="admin-table-wrap">
+          <app-data-table
+            [columns]="userColumns"
+            [data]="users"
+            [showActions]="true"
+            (edit)="onEditUser($event)"
+            (delete)="onDeleteUser($event)">
+          </app-data-table>
+        </div>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Pending Listings">
+      <div class="tab-content">
+        <h2>Pending Listings ({{ pendingListings.length }})</h2>
+        <div *ngIf="pendingListings.length === 0" class="empty-state">
+          <mat-icon class="empty-icon">inbox</mat-icon>
+          <p class="empty-message">No pending listings at the moment.</p>
+        </div>
+        <div *ngIf="pendingListings.length > 0" class="listings-grid">
+          <mat-card *ngFor="let listing of pendingListings" class="listing-card">
+            <mat-card-content>
+              <h3>{{ listing.title }}</h3>
+              <p><strong>Price:</strong> ${{ listing.price | number }}</p>
+              <p><strong>Address:</strong> {{ listing.address }}, {{ listing.city }}, {{ listing.state }}</p>
+              <p><strong>Status:</strong> {{ listing.status }}</p>
+              <div class="card-actions">
+                <button type="button" class="btn-primary" (click)="approveListing(listing)">
+                  <mat-icon>check</mat-icon>
+                  Approve
+                </button>
+                <button type="button" class="btn-secondary" (click)="rejectListing(listing)">
+                  <mat-icon>close</mat-icon>
+                  Reject
+                </button>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Reports">
+      <div class="tab-content">
+        <h2>Reports</h2>
+        <div class="empty-state reports-placeholder">
+          <mat-icon class="empty-icon">assessment</mat-icon>
+          <p class="empty-message">Reports functionality will be implemented here.</p>
+        </div>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>

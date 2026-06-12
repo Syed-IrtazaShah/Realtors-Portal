@@ -1,0 +1,44 @@
+<div class="dialog-container">
+  <button type="button" class="dialog-close" aria-label="Close" (click)="close()">
+    <mat-icon>close</mat-icon>
+  </button>
+  <div class="dialog-images">
+    <img [src]="currentImage" [alt]="property.title" class="dialog-image-main" loading="lazy">
+    <button type="button" class="carousel-btn carousel-prev" *ngIf="images.length > 1" (click)="prevImage()" aria-label="Previous image">
+      <mat-icon>chevron_left</mat-icon>
+    </button>
+    <button type="button" class="carousel-btn carousel-next" *ngIf="images.length > 1" (click)="nextImage()" aria-label="Next image">
+      <mat-icon>chevron_right</mat-icon>
+    </button>
+    <div class="carousel-thumbnails" *ngIf="images.length > 1">
+      <button type="button" *ngFor="let img of images; let i = index" class="thumb" [class.active]="i === currentImageIndex" (click)="setImageIndex(i)" [attr.aria-label]="'Image ' + (i + 1)">
+        <img [src]="img" [alt]="property.title + ' thumb ' + (i + 1)">
+      </button>
+    </div>
+  </div>
+  <div class="dialog-body">
+    <h2 class="dialog-title">{{ property.title }}</h2>
+    <p class="dialog-price">{{ property.price | currency }}<span *ngIf="property.listingType === 'rent'">/mo</span></p>
+    <p class="dialog-address"><mat-icon>location_on</mat-icon> {{ fullAddress() }}</p>
+    <p class="dialog-description">{{ property.description }}</p>
+    <div class="dialog-specs">
+      <span class="spec"><mat-icon>bed</mat-icon> {{ property.bedrooms }} beds</span>
+      <span class="spec"><mat-icon>bathtub</mat-icon> {{ property.bathrooms }} baths</span>
+      <span class="spec"><mat-icon>square_foot</mat-icon> {{ property.squareFeet }} sq ft</span>
+      <span class="spec">{{ property.propertyType }}</span>
+    </div>
+    <div class="dialog-actions-sticky">
+      <p class="pay-error" *ngIf="payError">Payment failed. Please try again.</p>
+      <p class="pay-success" *ngIf="paySuccess">Payment completed successfully.</p>
+      <div class="dialog-actions">
+        <a routerLink="/visitor/contact" class="book-tour-btn button-hover" (click)="close()">Book a Tour</a>
+        <button type="button" class="pay-now-btn button-hover" (click)="payNow()" [disabled]="paying || paySuccess">
+          <span *ngIf="!paying && !paySuccess">Pay Now</span>
+          <span *ngIf="paying">Processing...</span>
+          <span *ngIf="paySuccess">Paid</span>
+        </button>
+        <button type="button" class="close-btn button-hover" (click)="close()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>

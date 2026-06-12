@@ -1,0 +1,29 @@
+<div class="page-wrap">
+  <div class="page-header">
+    <div class="page-header-text">
+      <h1 class="page-title">Profile</h1>
+      <p class="page-subtitle">Your account and visibility settings</p>
+    </div>
+  </div>
+  <div class="profile-card glass-card">
+    <p class="profile-row"><strong>Name:</strong> {{ getDisplayName() }}</p>
+    <p class="profile-row"><strong>Email:</strong> {{ auth.getUser()?.email }}</p>
+    <p class="profile-row"><strong>Role:</strong> Agent</p>
+    <div class="active-subscription" *ngIf="activeSubscription">
+      <h3>Active Subscription</h3>
+      <p><strong>Package:</strong> {{ activeSubscription.packageName || 'Package #' + activeSubscription.packageId }}</p>
+      <p *ngIf="activeSubscription.endDate"><strong>Ends:</strong> {{ activeSubscription.endDate | date:'mediumDate' }}</p>
+    </div>
+    <div class="toggles">
+      <div class="toggle-row">
+        <label class="toggle-label">Hide email address</label>
+        <mat-slide-toggle [(ngModel)]="settings.hideEmail" (change)="save()"></mat-slide-toggle>
+      </div>
+      <div class="toggle-row">
+        <label class="toggle-label">Allow contact via form only</label>
+        <mat-slide-toggle [(ngModel)]="settings.contactFormOnly" (change)="save()"></mat-slide-toggle>
+      </div>
+    </div>
+    <button class="btn-primary" type="button" (click)="save()" [disabled]="saving">Save changes</button>
+  </div>
+</div>

@@ -1,0 +1,101 @@
+.user-list-page {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  color: var(--ef-text-primary);
+}
+
+.page-subtitle {
+  font-size: 14px;
+  color: var(--ef-text-secondary);
+  margin: 0 0 24px 0;
+}
+
+.table-card {
+  border-radius: var(--ef-radius);
+  overflow: hidden;
+  padding: 0;
+  background: var(--ef-card);
+  box-shadow: 0 4px 20px var(--ef-shadow);
+}
+
+.user-table {
+  width: 100%;
+}
+
+.user-table th {
+  font-weight: 600;
+  color: var(--ef-text-primary);
+  padding: 16px;
+  text-align: left;
+  background: rgba(248, 250, 252, 0.8);
+}
+
+.user-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.user-table tr:last-child td {
+  border-bottom: none;
+}
+
+.role-chip {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.role-chip.admin {
+  background: rgba(127, 29, 29, 0.12);
+  color: #b91c1c;
+}
+
+.role-chip.agent {
+  background: rgba(30, 64, 175, 0.12);
+  color: #1d4ed8;
+}
+
+.role-chip.seller {
+  background: rgba(21, 128, 61, 0.12);
+  color: #15803d;
+}
+
+.loading-wrap,
+.error-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 48px 24px;
+  color: var(--ef-text-secondary);
+}
+
+.error-wrap mat-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  color: #b91c1c;
+}
+
+@media (max-width: 768px) {
+  .user-list-page {
+    padding: 16px;
+  }
+
+  .user-table th,
+  .user-table td {
+    padding: 12px 8px;
+    font-size: 14px;
+  }
+}

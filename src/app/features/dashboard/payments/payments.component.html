@@ -1,0 +1,90 @@
+<div class="payments-container">
+  <div class="page-header">
+    <div class="page-header-text">
+      <h1 class="page-title">Payments</h1>
+      <p class="page-subtitle">Buy packages and view transaction history</p>
+    </div>
+  </div>
+
+  <div class="payment-card">
+    <h2 class="card-title">Buy Package</h2>
+    <p class="card-subtitle">Use PayPal to pay securely. This is a demo — any details will succeed (fake flow).</p>
+    <button type="button" class="paypal-trigger-btn" (click)="openPayModal()">
+      Buy Package (PayPal)
+    </button>
+  </div>
+
+  <div class="transactions-card">
+    <h2 class="card-title">Payment Transaction History</h2>
+    <div class="table-wrap">
+      <table class="transactions-table">
+        <thead>
+          <tr>
+            <th>Transaction ID</th>
+            <th>Amount</th>
+            <th>Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let tx of transactions">
+            <td>{{ tx.transactionId }}</td>
+            <td>{{ formatPrice(tx.amount) }}</td>
+            <td>{{ tx.createdAt | date:'medium' }}</td>
+            <td><span class="status-badge status-{{ (tx.status || '').toLowerCase() }}">{{ tx.status }}</span></td>
+          </tr>
+          <tr *ngIf="transactions.length === 0">
+            <td colspan="4" class="empty-cell">
+              <mat-icon class="empty-payments-icon">receipt_long</mat-icon>
+              <span>No transactions yet. Buy a package or complete a payment to see history here.</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="showPayModal" (click)="closePayModal()">
+  <div class="paypal-modal" (click)="$event.stopPropagation()">
+    <div class="paypal-header">
+      <span class="paypal-logo-text">PayPal</span>
+    </div>
+    <div class="paypal-body">
+      <p class="paypal-subtitle">Enter any details — payment always succeeds in demo mode.</p>
+
+      <div class="form-group">
+        <label for="pay-email">Email</label>
+        <input id="pay-email" type="text" [(ngModel)]="payEmail" placeholder="Email or PayPal account" class="pay-input">
+      </div>
+      <div class="form-group">
+        <label for="pay-password">Password</label>
+        <input id="pay-password" type="password" [(ngModel)]="payPassword" placeholder="Password" class="pay-input">
+      </div>
+      <div class="form-group" *ngIf="packages.length">
+        <label>Package</label>
+        <select [(ngModel)]="selectedPackageId" name="package" class="pay-input" (ngModelChange)="onPackageChange()">
+          <option *ngFor="let pkg of packages" [value]="pkg.id">{{ pkg.name }} - {{ formatPrice(pkg.price) }}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="pay-amount">Amount (USD)</label>
+        <input id="pay-amount" type="number" [(ngModel)]="payAmount" min="1" step="0.01" class="pay-input">
+      </div>
+
+      <div class="success-msg" *ngIf="successMessage">{{ successMessage }}</div>
+      <div class="error-msg" *ngIf="errorMessage">{{ errorMessage }}</div>
+      <div class="loading-wrap" *ngIf="loading">
+        <mat-spinner diameter="32"></mat-spinner>
+        <span>Processing payment...</span>
+      </div>
+
+      <div class="modal-actions" *ngIf="!successMessage">
+        <button type="button" class="btn-cancel" (click)="closePayModal(); errorMessage = ''" [disabled]="loading">Cancel</button>
+        <button type="button" class="btn-pay" (click)="confirmPayment()" [disabled]="loading">
+          Pay Now
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

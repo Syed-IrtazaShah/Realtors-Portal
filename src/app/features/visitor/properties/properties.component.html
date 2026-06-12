@@ -1,0 +1,263 @@
+<div class="properties-container">
+  <section class="hero-search-section">
+    <div class="hero-search-wrapper">
+      <div class="hero-search-text">
+        <h1 class="hero-headline">Find the space that feels like home.</h1>
+        <p class="hero-subtext">Smart search, verified listings, and easy booking. Filter by location, price, and features to discover your next property.</p>
+      </div>
+      <div class="hero-search-image-wrap">
+        <img [src]="heroImage" alt="" role="presentation" loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <section class="filter-bar-section" id="filter-bar">
+    <div class="filter-bar-card">
+      <form [formGroup]="searchForm" class="filter-bar-inner">
+        <div class="filter-row filter-row-main">
+          <div class="filter-group listing-type-group">
+            <span class="filter-label">Looking for</span>
+            <div class="listing-type-toggle">
+              <button type="button" class="type-btn" [class.active]="listingType === 'all'" (click)="listingType = 'all'; applyFilters()">All</button>
+              <button type="button" class="type-btn" [class.active]="listingType === 'rent'" (click)="listingType = 'rent'; applyFilters()">Rent</button>
+              <button type="button" class="type-btn" [class.active]="listingType === 'sale'" (click)="listingType = 'sale'; applyFilters()">Buy</button>
+            </div>
+          </div>
+          <div class="filter-group filter-group-select">
+            <span class="filter-label">Category</span>
+            <mat-form-field appearance="outline" class="filter-field">
+              <mat-label>Category</mat-label>
+              <mat-select [(ngModel)]="selectedCategoryId" (ngModelChange)="onCategoryChange()" [ngModelOptions]="{standalone: true}">
+                <mat-option [value]="">All</mat-option>
+                <mat-option *ngFor="let cat of mockCategories" [value]="cat.id">{{ cat.name }}</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <div class="filter-group filter-group-select">
+            <span class="filter-label">Country</span>
+            <mat-form-field appearance="outline" class="filter-field">
+              <mat-label>Country</mat-label>
+              <mat-select [(ngModel)]="selectedCountryId" (ngModelChange)="onCountryChange()" [ngModelOptions]="{standalone: true}">
+                <mat-option [value]="">All</mat-option>
+                <mat-option *ngFor="let c of mockCountries" [value]="c.id">{{ c.name }}</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <div class="filter-group filter-group-select" *ngIf="filterRegions.length > 0">
+            <span class="filter-label">Region</span>
+            <mat-form-field appearance="outline" class="filter-field">
+              <mat-label>Region</mat-label>
+              <mat-select [(ngModel)]="selectedRegionId" (ngModelChange)="onRegionChange()" [ngModelOptions]="{standalone: true}">
+                <mat-option [value]="">All</mat-option>
+                <mat-option *ngFor="let r of filterRegions" [value]="r.id">{{ r.name }}</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <div class="filter-group filter-group-select" *ngIf="filterCities.length > 0">
+            <span class="filter-label">City</span>
+            <mat-form-field appearance="outline" class="filter-field">
+              <mat-label>City</mat-label>
+              <mat-select [(ngModel)]="selectedCityId" (ngModelChange)="onCityChange()" [ngModelOptions]="{standalone: true}">
+                <mat-option [value]="">All</mat-option>
+                <mat-option *ngFor="let c of filterCities" [value]="c.id">{{ c.name }}</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <div class="filter-group filter-group-select" *ngIf="filterAreas.length > 0">
+            <span class="filter-label">Area</span>
+            <mat-form-field appearance="outline" class="filter-field">
+              <mat-label>Area</mat-label>
+              <mat-select [(ngModel)]="selectedAreaId" (ngModelChange)="onAreaChange()" [ngModelOptions]="{standalone: true}">
+                <mat-option [value]="">All</mat-option>
+                <mat-option *ngFor="let a of filterAreas" [value]="a.id">{{ a.name }}</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <button type="button" class="reset-filters-btn" (click)="resetFilters()">Reset Filters</button>
+        </div>
+        <div class="filter-row">
+          <mat-form-field appearance="outline" class="filter-field">
+            <mat-label>Location</mat-label>
+            <input matInput formControlName="city" placeholder="City or area">
+            <mat-icon matSuffix>location_on</mat-icon>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="filter-field filter-field-price">
+            <mat-label>Min Price</mat-label>
+            <input matInput type="number" formControlName="minPrice" placeholder="Min">
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="filter-field filter-field-price">
+            <mat-label>Max Price</mat-label>
+            <input matInput type="number" formControlName="maxPrice" placeholder="Max">
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="filter-field">
+            <mat-label>Features</mat-label>
+            <mat-select formControlName="propertyType">
+              <mat-option value="">All Types</mat-option>
+              <mat-option value="House">House</mat-option>
+              <mat-option value="Apartment">Apartment</mat-option>
+              <mat-option value="Villa">Villa</mat-option>
+              <mat-option value="Studio">Studio</mat-option>
+              <mat-option value="Office">Office</mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="filter-field">
+            <mat-label>Keyword</mat-label>
+            <input matInput formControlName="keyword" placeholder="Search">
+          </mat-form-field>
+          <button type="button" class="advanced-toggle-btn" (click)="showAdvanced = !showAdvanced" [class.open]="showAdvanced">
+            <mat-icon>tune</mat-icon>
+            More
+          </button>
+          <button type="submit" class="find-btn button-hover" (click)="search(); $event.preventDefault()" [disabled]="loading">Find Properties</button>
+        </div>
+        <div class="advanced-panel" *ngIf="showAdvanced">
+          <div class="advanced-row">
+            <mat-form-field appearance="outline" class="filter-field">
+              <mat-label>Bedrooms</mat-label>
+              <input matInput type="number" formControlName="bedrooms">
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="filter-field">
+              <mat-label>Bathrooms</mat-label>
+              <input matInput type="number" formControlName="bathrooms">
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="filter-field">
+              <mat-label>Category</mat-label>
+              <mat-select formControlName="categoryId">
+                <mat-option [value]="">All</mat-option>
+                <mat-option *ngFor="let cat of categories" [value]="cat.id">{{ cat.name }}</mat-option>
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="filter-field">
+              <mat-label>Location</mat-label>
+              <mat-select formControlName="locationId">
+                <mat-option [value]="">All</mat-option>
+                <mat-option *ngFor="let loc of locations" [value]="loc.id">{{ loc.name }}</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <div class="properties-layout">
+    <main class="properties-main">
+      <div class="listings-toolbar">
+        <p class="result-count">{{ totalLength }} {{ totalLength === 1 ? 'property' : 'properties' }} found</p>
+        <div class="toolbar-actions">
+          <div class="view-toggle">
+            <button type="button" class="view-btn" [class.active]="viewMode === 'grid'" (click)="viewMode = 'grid'" aria-label="Grid view">
+              <mat-icon>grid_view</mat-icon>
+            </button>
+            <button type="button" class="view-btn" [class.active]="viewMode === 'list'" (click)="viewMode = 'list'" aria-label="List view">
+              <mat-icon>view_list</mat-icon>
+            </button>
+          </div>
+          <mat-form-field appearance="outline" class="toolbar-select">
+            <mat-label>Sort</mat-label>
+            <mat-select [(ngModel)]="sortBy" (ngModelChange)="onSortChange()" [ngModelOptions]="{standalone: true}">
+              <mat-option value="default">Default</mat-option>
+              <mat-option value="price-asc">Price: Low to High</mat-option>
+              <mat-option value="price-desc">Price: High to Low</mat-option>
+              <mat-option value="newest">Newest First</mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="toolbar-select">
+            <mat-label>Per page</mat-label>
+            <mat-select [(ngModel)]="pageSize" (ngModelChange)="onPageSizeChange()" [ngModelOptions]="{standalone: true}">
+              <mat-option *ngFor="let opt of pageSizeOptions" [value]="opt">{{ opt }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="properties-grid" [class.list-view]="viewMode === 'list'" *ngIf="displayProperties.length > 0; else emptyState">
+        <article *ngFor="let property of displayProperties" class="property-card property-card-3d card-hover-3d" (click)="openPropertyModal(property)">
+          <div class="property-image-wrapper">
+            <img [src]="getPropertyImage(property)" [alt]="property.title" class="property-image" loading="lazy">
+            <span class="property-location-badge">{{ property.city }}, {{ property.state }}</span>
+            <div class="property-badges" *ngIf="(featuredAdsEnabled && property.isFeatured) || (extendedAdsEnabled && property.isExtended)">
+              <span class="card-badge featured" *ngIf="featuredAdsEnabled && property.isFeatured">Featured</span>
+              <span class="card-badge extended" *ngIf="extendedAdsEnabled && property.isExtended">Extended Ad</span>
+            </div>
+            <div class="property-card-actions">
+              <button type="button" class="card-action-btn" (click)="$event.stopPropagation()"><mat-icon>favorite_border</mat-icon></button>
+              <button type="button" class="card-action-btn" (click)="$event.stopPropagation()"><mat-icon>share</mat-icon></button>
+            </div>
+          </div>
+          <div class="property-card-body">
+            <div class="property-details-row">
+              <div class="property-price-row">{{ property.price | currency }}<span class="price-period" *ngIf="property.listingType === 'rent'">/mo</span></div>
+              <p class="property-location-text">{{ property.city }}, {{ property.state }}</p>
+            </div>
+            <h3 class="property-title">{{ property.title }}</h3>
+            <div class="property-specs">
+              <span class="spec-item"><mat-icon>bed</mat-icon> {{ property.bedrooms }}</span>
+              <span class="spec-item"><mat-icon>bathtub</mat-icon> {{ property.bathrooms }}</span>
+              <span class="spec-item"><mat-icon>square_foot</mat-icon> {{ property.squareFeet }} sq ft</span>
+            </div>
+            <div class="property-agent-row">
+              <img [src]="getAgentAvatar(property)" [alt]="getAgentName(property)" class="property-agent-avatar">
+              <span class="property-agent-name">{{ getAgentName(property) }}</span>
+            </div>
+            <div class="property-card-buttons">
+              <a routerLink="/visitor/contact" class="book-tour-btn button-hover" (click)="$event.stopPropagation()">Book a Tour</a>
+              <button type="button" class="pay-now-card-btn button-hover" (click)="$event.stopPropagation(); openPropertyModal(property)">Pay Now</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <ng-template #emptyState>
+        <div class="loading-state" *ngIf="loading">
+          <div class="property-skeleton-grid">
+            <div *ngFor="let i of skeletonItems" class="property-skeleton-card">
+              <div class="skeleton-img"></div>
+              <div class="skeleton-body">
+                <div class="skeleton-line w60"></div>
+                <div class="skeleton-line w80"></div>
+                <div class="skeleton-line w40"></div>
+              </div>
+            </div>
+          </div>
+          <p class="loading-text">Loading properties...</p>
+        </div>
+        <div class="no-results-card" *ngIf="!loading && totalLength === 0">
+          <mat-icon class="no-results-icon">search_off</mat-icon>
+          <h3>No properties found</h3>
+          <p>Try adjusting your filters or search criteria.</p>
+        </div>
+      </ng-template>
+
+      <div class="pagination-wrap" *ngIf="!loading && totalLength > 0">
+        <mat-paginator
+          [length]="totalLength"
+          [pageSize]="pageSize"
+          [pageIndex]="pageIndex"
+          [pageSizeOptions]="[]"
+          (page)="onPageChange($event)"
+          class="custom-paginator">
+        </mat-paginator>
+        <div class="pagination-info">
+          {{ pageIndex * pageSize + 1 }}–{{ Math.min((pageIndex + 1) * pageSize, totalLength) }} of {{ totalLength }}
+        </div>
+      </div>
+    </main>
+
+    <aside class="properties-sidebar">
+      <div class="sidebar-card help-card">
+        <h3 class="help-card-title">Need expert help?</h3>
+        <div class="help-agent">
+          <img [src]="agentHelp.avatarUrl" [alt]="agentHelp.name" class="help-agent-avatar">
+          <div class="help-agent-info">
+            <span class="help-agent-name">{{ agentHelp.name }}</span>
+            <span class="help-agent-role">{{ agentHelp.role }}</span>
+          </div>
+        </div>
+        <a routerLink="/visitor/agents" class="help-contact-btn button-hover">Contact an Agent</a>
+        <div class="trust-badges">
+          <span class="trust-badge"><mat-icon>verified</mat-icon> Verified Property</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>

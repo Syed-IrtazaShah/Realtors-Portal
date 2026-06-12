@@ -1,0 +1,18 @@
+<div class="page-wrap">
+  <div class="page-header">
+    <div class="page-header-text">
+      <h1 class="page-title">Profile</h1>
+      <p class="page-subtitle">Your account details</p>
+    </div>
+  </div>
+  <div class="profile-card glass-card">
+    <p><strong>Name:</strong> {{ getDisplayName() }}</p>
+    <p><strong>Email:</strong> {{ auth.getUser()?.email }}</p>
+    <p><strong>Role:</strong> Seller</p>
+    <div class="active-subscription" *ngIf="activeSubscription">
+      <h3>Active Subscription</h3>
+      <p><strong>Package:</strong> {{ activeSubscription.packageName || 'Package #' + activeSubscription.packageId }}</p>
+      <p *ngIf="activeSubscription.endDate"><strong>Ends:</strong> {{ activeSubscription.endDate | date:'mediumDate' }}</p>
+    </div>
+  </div>
+</div>

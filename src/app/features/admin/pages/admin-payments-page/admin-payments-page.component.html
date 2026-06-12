@@ -1,0 +1,19 @@
+<div class="admin-page">
+  <h1 class="page-title">Payment History</h1>
+  <div class="table-card" *ngIf="!loading">
+    <table class="data-table">
+      <thead><tr><th>Date</th><th>User</th><th>Package</th><th>Amount</th><th>Method</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let p of payments">
+          <td>{{ formatDate(p.date) }}</td>
+          <td class="title-cell">{{ p.user }}</td>
+          <td>{{ p.package }}</td>
+          <td>{{ formatCurrency(p.amount) }}</td>
+          <td>{{ p.method }}</td>
+          <td><span class="status-badge" [class]="p.status">{{ p.status }}</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="empty-state" *ngIf="payments.length === 0"><p>No payments found.</p></div>
+  </div>
+</div>

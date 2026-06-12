@@ -1,0 +1,59 @@
+<div class="auth-page">
+  <div class="auth-left">
+    <div class="auth-left-bg">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&h=1200&fit=crop" alt="" role="presentation" aria-hidden="true">
+    </div>
+    <div class="auth-left-overlay"></div>
+    <div class="auth-left-content">
+      <span class="auth-logo">EstateFlow</span>
+      <p class="auth-tagline">Discover homes. Invest smarter.</p>
+    </div>
+  </div>
+  <div class="auth-right">
+    <div class="auth-card glass-card">
+      <h1 class="auth-heading">Welcome Back</h1>
+      <p class="auth-subheading">Sign in to continue</p>
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" formControlName="email" required aria-label="Email" autocomplete="email">
+          <mat-icon matPrefix aria-hidden="true">email</mat-icon>
+          <mat-error *ngIf="loginForm.get('email')?.hasError('required')">Email is required</mat-error>
+          <mat-error *ngIf="loginForm.get('email')?.hasError('email')">Invalid email format</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Password</mat-label>
+          <input matInput [attr.type]="hidePassword ? 'password' : 'text'" formControlName="password" required aria-label="Password" autocomplete="current-password">
+          <mat-icon matPrefix aria-hidden="true">lock</mat-icon>
+          <button type="button" mat-icon-button matSuffix (click)="togglePassword()" aria-label="Toggle password visibility">
+            <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          <mat-error *ngIf="loginForm.get('password')?.hasError('required')">Password is required</mat-error>
+          <mat-error *ngIf="loginForm.get('password')?.hasError('minlength')">Password must be at least 6 characters</mat-error>
+        </mat-form-field>
+
+        <div class="auth-options">
+          <mat-checkbox formControlName="rememberMe" class="remember-checkbox">Remember me</mat-checkbox>
+          <a href="#" class="forgot-link" tabindex="0" (click)="$event.preventDefault()">Forgot password?</a>
+        </div>
+
+        <button mat-raised-button type="submit" class="auth-submit-btn" [disabled]="loading || !loginForm.valid" aria-label="Login">
+          <span class="btn-content" *ngIf="!loading">Login</span>
+          <span class="btn-content btn-loading" *ngIf="loading">
+            <mat-spinner diameter="20" class="btn-spinner"></mat-spinner>
+            Logging in...
+          </span>
+        </button>
+
+        <div class="auth-divider">
+          <span>or</span>
+        </div>
+
+        <p class="auth-footer-text">
+          Don't have an account? <a routerLink="/auth/register">Register</a>
+        </p>
+      </form>
+    </div>
+  </div>
+</div>

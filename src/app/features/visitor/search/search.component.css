@@ -1,0 +1,89 @@
+.search-container {
+  background-color: #E6F4FA;
+  min-height: calc(100vh - 80px);
+  padding: 48px 24px 80px;
+}
+
+.search-hero {
+  max-width: 640px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.search-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: #020617;
+  margin: 0 0 16px 0;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.search-subtitle {
+  font-size: 17px;
+  color: #64748B;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.search-form-section {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.search-card {
+  background-color: #FFFFFF !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08) !important;
+  padding: 32px !important;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.search-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.search-field {
+  width: 100%;
+}
+
+.search-field ::ng-deep .mat-mdc-text-field-wrapper {
+  background-color: #F8FAFC;
+  border-radius: 12px;
+}
+
+.search-btn {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+  padding: 14px 28px !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  border-radius: 16px !important;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.search-btn:hover {
+  background-color: #333333 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+@media (max-width: 640px) {
+  .search-container {
+    padding: 40px 20px 64px;
+  }
+
+  .search-title {
+    font-size: 28px;
+  }
+
+  .search-subtitle {
+    font-size: 15px;
+  }
+
+  .search-card {
+    padding: 24px 20px !important;
+  }
+}

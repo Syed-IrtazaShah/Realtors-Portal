@@ -1,0 +1,107 @@
+<div class="about-container">
+  <!-- 1. HERO SECTION -->
+  <section class="hero-section">
+    <div class="hero-bg">
+      <img [src]="heroImage" alt="" role="presentation">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>Real Estate, Simplified.</h1>
+      <p class="hero-subtitle">We help people find the right home faster with verified listings, trusted agents, and intuitive design.</p>
+      <a routerLink="/visitor/properties" class="hero-cta">Explore Properties</a>
+    </div>
+    <div class="hero-stats-strip">
+      <div class="hero-stat" *ngFor="let s of heroStats">
+        <span class="hero-stat-number">{{ s.number }}</span>
+        <span class="hero-stat-label">{{ s.label }}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. INTRO / STORY SECTION -->
+  <section class="intro-section">
+    <div class="intro-wrapper">
+      <div class="intro-text">
+        <h2 class="intro-heading">We're reimagining the real estate journey</h2>
+        <p class="intro-body">We combine verified listings, intuitive design, and trusted agents to help people find the right home, faster and with confidence.</p>
+        <p class="intro-body">Our story is built on trust and a human-first approach. Every listing is verified, every agent is vetted, and every transaction is designed to be transparent and stress-free.</p>
+      </div>
+      <div class="intro-image-wrap">
+        <img [src]="storyImage" alt="Our team" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. WHY WE'RE DIFFERENT STATS STRIP -->
+  <section class="why-different-section">
+    <div class="why-different-wrapper">
+      <div class="why-different-card" *ngFor="let s of whyDifferentStats">
+        <span class="why-different-value">{{ s.value }}</span>
+        <span class="why-different-label">{{ s.label }}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. FEATURED IMAGE + TEXT BLOCK -->
+  <section class="featured-section">
+    <div class="featured-wrapper">
+      <div class="featured-image-wrap">
+        <img [src]="experienceImage" alt="Property search experience" loading="lazy">
+      </div>
+      <div class="featured-text">
+        <h2 class="featured-heading">Turning Property Search Into a Personal Experience</h2>
+        <p class="featured-body">We believe finding a home should feel personal, not overwhelming. Our platform combines personalized search, expert agent guidance, and smart filtering so you see only what matters to you.</p>
+        <div class="featured-badges">
+          <span class="featured-badge" *ngFor="let b of experienceBadges">{{ b }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. WHAT WE COVER -->
+  <section class="cover-section">
+    <div class="cover-wrapper">
+      <h2 class="section-title">What We Cover</h2>
+      <p class="section-intro">From residential to commercial, rentals to investments—we connect you with the right properties and agents.</p>
+      <div class="cover-grid">
+        <div class="cover-card" *ngFor="let item of coverageItems">
+          <div class="cover-card-img">
+            <img [src]="item.image" [alt]="item.title" loading="lazy">
+          </div>
+          <div class="cover-card-content">
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.description }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. WHY CHOOSE US -->
+  <section class="choose-section">
+    <div class="choose-wrapper">
+      <h2 class="section-title">Why Choose Us</h2>
+      <div class="choose-grid">
+        <div class="choose-card" *ngFor="let item of whyChooseUs">
+          <mat-icon class="choose-icon">{{ item.icon }}</mat-icon>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.description }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FINAL CTA -->
+  <section class="cta-section">
+    <div class="cta-wrapper">
+      <div class="cta-image-wrap">
+        <img [src]="ctaImage" alt="" role="presentation" loading="lazy">
+      </div>
+      <div class="cta-content">
+        <h2 class="cta-heading">Ready to Find Your Next Home?</h2>
+        <p class="cta-body">Let's take the next step together.</p>
+        <a routerLink="/visitor/properties" class="cta-button">Explore Properties</a>
+      </div>
+    </div>
+  </section>
+</div>

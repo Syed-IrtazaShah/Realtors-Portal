@@ -1,0 +1,35 @@
+<div class="admin-page">
+  <div class="page-header">
+    <h1 class="page-title">Subscription Packages</h1>
+    <button type="button" class="primary-btn" (click)="openAdd()">Add Package</button>
+  </div>
+  <div class="cards-grid" *ngIf="!loading">
+    <div class="pkg-card" *ngFor="let p of packages">
+      <h3 class="pkg-name">{{ p.name }}</h3>
+      <p class="pkg-detail">Ads limit: {{ p.adsLimit }}</p>
+      <p class="pkg-detail">Images per listing: {{ p.imageLimit }}</p>
+      <p class="pkg-detail">Price: {{ formatPrice(p.price) }}</p>
+      <p class="pkg-detail">Duration: {{ p.durationDays }} days</p>
+      <span class="status-badge" [class.inactive]="!p.active">{{ p.active ? 'Active' : 'Inactive' }}</span>
+      <div class="card-actions">
+        <button type="button" class="icon-btn" (click)="openEdit(p)"><mat-icon>edit</mat-icon></button>
+        <button type="button" class="icon-btn" (click)="setActive(p, !p.active)"><mat-icon>{{ p.active ? 'toggle_on' : 'toggle_off' }}</mat-icon></button>
+        <button type="button" class="icon-btn" (click)="delete(p)"><mat-icon>delete</mat-icon></button>
+      </div>
+    </div>
+  </div>
+  <div class="modal-overlay" *ngIf="showForm" (click)="closeForm()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <h2>{{ editPkg ? 'Edit Package' : 'Add Package' }}</h2>
+      <mat-form-field appearance="outline" class="full-width"><mat-label>Name</mat-label><input matInput [(ngModel)]="formName"></mat-form-field>
+      <mat-form-field appearance="outline" class="full-width"><mat-label>Ads limit</mat-label><input matInput type="number" [(ngModel)]="formAdsLimit"></mat-form-field>
+      <mat-form-field appearance="outline" class="full-width"><mat-label>Image limit</mat-label><input matInput type="number" [(ngModel)]="formImageLimit"></mat-form-field>
+      <mat-form-field appearance="outline" class="full-width"><mat-label>Price</mat-label><input matInput type="number" [(ngModel)]="formPrice"></mat-form-field>
+      <mat-form-field appearance="outline" class="full-width"><mat-label>Duration (days)</mat-label><input matInput type="number" [(ngModel)]="formDuration"></mat-form-field>
+      <div class="modal-actions">
+        <button type="button" class="secondary-btn" (click)="closeForm()">Cancel</button>
+        <button type="button" class="primary-btn" (click)="save()">Save</button>
+      </div>
+    </div>
+  </div>
+</div>

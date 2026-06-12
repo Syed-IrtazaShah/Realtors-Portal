@@ -1,0 +1,24 @@
+.admin-page { max-width: 1280px; margin: 0 auto; }
+.page-title { font-size: 28px; font-weight: 700; color: #020617; margin: 0 0 24px 0; }
+.filters-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-bottom: 24px; }
+.filters-row mat-form-field { width: 160px; }
+.filters-row mat-form-field ::ng-deep .mat-mdc-text-field-wrapper { background: #FFF; border-radius: 12px; }
+.filters-row mat-form-field ::ng-deep .mat-mdc-form-field-subscript-wrapper { display: none; }
+.primary-btn { padding: 12px 24px; background: #000; color: #FFF; border: none; font-size: 14px; font-weight: 600; border-radius: 12px; cursor: pointer; }
+.secondary-btn { padding: 12px 24px; background: #FFF; color: #020617; border: 1px solid #E2E8F0; font-size: 14px; font-weight: 600; border-radius: 12px; cursor: pointer; }
+.stats-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+.stat-card { background: #FFF; border-radius: 16px; box-shadow: 0 4px 24px rgba(0,0,0,0.08); padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+.stat-label { font-size: 13px; font-weight: 600; color: #64748B; text-transform: uppercase; }
+.stat-value { font-size: 24px; font-weight: 700; color: #020617; }
+.table-card { background: #FFF; border-radius: 16px; box-shadow: 0 4px 24px rgba(0,0,0,0.08); overflow: hidden; margin-top: 24px; padding: 24px; }
+.table-heading { font-size: 18px; font-weight: 700; color: #020617; margin: 0 0 16px 0; }
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th, .data-table td { padding: 12px 16px; text-align: left; border-bottom: 1px solid #E2E8F0; }
+.data-table th { font-size: 12px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.05em; background: #F8FAFC; }
+.data-table td { font-size: 14px; color: #020617; }
+.status-badge { display: inline-block; padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; }
+.status-badge.completed { background: #DCFCE7; color: #166534; }
+.status-badge.pending { background: #FEF3C7; color: #92400E; }
+.status-badge.failed { background: #FEE2E2; color: #991B1B; }
+.empty-state { padding: 48px; text-align: center; color: #64748B; }
+.empty-state mat-icon { font-size: 48px; width: 48px; height: 48px; margin-bottom: 16px; opacity: 0.5; }

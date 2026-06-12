@@ -1,0 +1,189 @@
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
+:root {
+  --ef-bg: #F8FAFC;
+  --ef-card: #FFFFFF;
+  --ef-header-footer: #FFFFFF;
+  --ef-btn-primary: #000000;
+  --ef-hover: #8EB69B;
+  --ef-text-primary: #020617;
+  --ef-text-secondary: #64748B;
+  --ef-price: #020617;
+  --ef-radius: 16px;
+  --ef-shadow: rgba(15, 23, 42, 0.08);
+  --ef-shadow-hover: rgba(15, 23, 42, 0.12);
+  --ef-transition-smooth: 0.35s cubic-bezier(0.34, 1.2, 0.64, 1);
+  --ef-transition-bounce: 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html {
+  height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  height: 100%;
+  margin: 0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--ef-text-primary);
+  background-color: var(--ef-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--ef-text-primary);
+}
+
+h1 { font-size: 36px; }
+h2 { font-size: 24px; }
+h3 { font-size: 20px; }
+
+a {
+  transition: color 0.25s ease, opacity 0.25s ease, text-decoration 0.25s ease;
+}
+
+button, .mat-mdc-raised-button, .mat-mdc-button {
+  transition: transform var(--ef-transition-smooth), box-shadow 0.3s ease, background-color 0.25s ease !important;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.property-detail-dialog-panel .mat-mdc-dialog-container,
+.property-modal-panel .mat-mdc-dialog-container {
+  padding: 0;
+  overflow: visible;
+}
+
+.payment-modal-panel .mat-mdc-dialog-container {
+  padding: 0;
+  overflow: visible;
+}
+
+.premium-dialog .mat-mdc-dialog-container {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 16px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  animation: modalFadeIn 0.35s ease-out;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.premium-dialog .mat-mdc-dialog-actions {
+  padding: 16px 24px;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(248, 250, 252, 0.6);
+  flex-shrink: 0;
+}
+
+app-dashboard-layout {
+  display: block;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.dashboard-content .page-wrap {
+  animation: dashboardPageIn 0.3s ease;
+}
+
+@keyframes dashboardPageIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.dashboard-content .page-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--ef-text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.dashboard-content .btn-primary {
+  border-radius: 16px;
+  box-shadow: 0 4px 12px var(--ef-shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dashboard-content .btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--ef-shadow-hover);
+}
+
+.mat-mdc-form-field.mat-focused .mat-mdc-form-field-focus-overlay,
+.mat-mdc-form-field .mdc-notched-outline__leading,
+.mat-mdc-form-field .mdc-notched-outline__notch,
+.mat-mdc-form-field .mdc-notched-outline__trailing {
+  border-color: var(--ef-hover) !important;
+}
+
+.mat-mdc-form-field.mat-focused .mdc-notched-outline .mdc-notched-outline__leading,
+.mat-mdc-form-field.mat-focused .mdc-notched-outline .mdc-notched-outline__notch,
+.mat-mdc-form-field.mat-focused .mdc-notched-outline .mdc-notched-outline__trailing {
+  border-color: var(--ef-hover) !important;
+}
+
+.mat-mdc-form-field .mat-mdc-floating-label.mdc-floating-label {
+  color: var(--ef-text-secondary);
+}
+
+.mat-mdc-form-field .mdc-text-field--outlined .mdc-notched-outline .mdc-notched-outline__leading,
+.mat-mdc-form-field .mdc-text-field--outlined .mdc-notched-outline .mdc-notched-outline__notch,
+.mat-mdc-form-field .mdc-text-field--outlined .mdc-notched-outline .mdc-notched-outline__trailing {
+  border-color: rgba(142, 182, 155, 0.4);
+}
+
+.mat-mdc-form-field.mat-focused .mdc-text-field--outlined .mdc-notched-outline .mdc-notched-outline__leading,
+.mat-mdc-form-field.mat-focused .mdc-text-field--outlined .mdc-notched-outline .mdc-notched-outline__notch,
+.mat-mdc-form-field.mat-focused .mdc-text-field--outlined .mdc-notched-outline .mdc-notched-outline__trailing {
+  border-color: var(--ef-hover) !important;
+  border-width: 2px;
+}
+
+.snackbar-success .mdc-snackbar__surface {
+  background-color: var(--ef-btn-primary) !important;
+  color: var(--ef-text-primary) !important;
+}
+
+.snackbar-error .mdc-snackbar__surface {
+  background-color: #7f1d1d !important;
+  color: #fecaca !important;
+}
+
+/* Glassmorphism for auth cards and modals */
+.glass-card {
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+}
+
+/* Card hover 3D effect for listings and user cards */
+.card-hover-3d {
+  transition: transform 0.35s cubic-bezier(0.34, 1.2, 0.64, 1), box-shadow 0.35s ease;
+}
+.card-hover-3d:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+}

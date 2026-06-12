@@ -1,0 +1,16 @@
+<div class="faq-page-container">
+  <section class="faq-hero">
+    <h1 class="faq-title">Frequently Asked Questions</h1>
+    <p class="faq-subtitle">Find answers to common questions about listing, buying, and using EstateFlow.</p>
+  </section>
+  <section class="faq-list-section">
+    <mat-accordion class="faq-accordion" multi="false">
+      <mat-expansion-panel *ngFor="let faq of faqs" class="faq-panel">
+        <mat-expansion-panel-header>
+          <mat-panel-title>{{ faq.question }}</mat-panel-title>
+        </mat-expansion-panel-header>
+        <p class="faq-answer">{{ faq.answer }}</p>
+      </mat-expansion-panel>
+    </mat-accordion>
+  </section>
+</div>

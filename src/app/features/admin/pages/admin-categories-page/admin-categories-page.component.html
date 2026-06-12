@@ -1,0 +1,42 @@
+<div class="admin-page">
+  <div class="page-header">
+    <h1 class="page-title">Categories</h1>
+    <button type="button" class="primary-btn" (click)="openAdd()">Add Category</button>
+  </div>
+  <div class="toolbar">
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Search</mat-label>
+      <input matInput [(ngModel)]="search" placeholder="Category name">
+    </mat-form-field>
+  </div>
+  <div class="table-card" *ngIf="!loading">
+    <table class="data-table">
+      <thead><tr><th>Icon</th><th>Name</th><th>Listings</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let c of filtered">
+          <td><mat-icon class="row-icon">{{ c.icon }}</mat-icon></td>
+          <td class="title-cell">{{ c.name }}</td>
+          <td>{{ c.listingCount }}</td>
+          <td><span class="status-badge" [class.inactive]="!c.active">{{ c.active ? 'Active' : 'Inactive' }}</span></td>
+          <td>
+            <button type="button" class="icon-btn" (click)="openEdit(c)"><mat-icon>edit</mat-icon></button>
+            <button type="button" class="icon-btn" (click)="setActive(c, !c.active)"><mat-icon>{{ c.active ? 'toggle_on' : 'toggle_off' }}</mat-icon></button>
+            <button type="button" class="icon-btn" (click)="delete(c)"><mat-icon>delete</mat-icon></button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="empty-state" *ngIf="filtered.length === 0"><p>No categories found.</p></div>
+  </div>
+  <div class="modal-overlay" *ngIf="showForm" (click)="closeForm()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <h2>{{ editItem ? 'Edit Category' : 'Add Category' }}</h2>
+      <mat-form-field appearance="outline" class="full-width"><mat-label>Name</mat-label><input matInput [(ngModel)]="formName"></mat-form-field>
+      <mat-form-field appearance="outline" class="full-width"><mat-label>Icon</mat-label><input matInput [(ngModel)]="formIcon" placeholder="e.g. home"></mat-form-field>
+      <div class="modal-actions">
+        <button type="button" class="secondary-btn" (click)="closeForm()">Cancel</button>
+        <button type="button" class="primary-btn" (click)="save()">Save</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,150 @@
+.contact-form-wrapper {
+  width: 100%;
+}
+
+.contact-form-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #020617;
+  margin: 0 0 8px 0;
+  line-height: 1.3;
+}
+
+.contact-form-subtitle {
+  font-size: 15px;
+  color: #64748B;
+  margin: 0 0 24px 0;
+  line-height: 1.5;
+}
+
+.contact-form-success,
+.contact-form-error {
+  padding: 20px 24px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.contact-form-success mat-icon,
+.contact-form-error mat-icon {
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.contact-form-success {
+  background-color: rgba(142, 182, 155, 0.15);
+  color: #020617;
+}
+
+.contact-form-success mat-icon {
+  color: #8EB69B;
+}
+
+.contact-form-success p,
+.contact-form-error p {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.contact-form-error {
+  background-color: rgba(239, 68, 68, 0.15);
+  color: #dc2626;
+}
+
+.contact-form-error mat-icon {
+  color: #f87171;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: opacity 0.25s ease;
+}
+
+.contact-form.form-loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.contact-form .full-width {
+  width: 100%;
+  display: block;
+}
+
+.contact-form ::ng-deep .mat-mdc-text-field-wrapper {
+  background-color: rgba(248, 250, 252, 0.8);
+  border-radius: 12px;
+}
+
+.contact-form ::ng-deep .mat-mdc-form-field .mdc-notched-outline .mdc-notched-outline__leading,
+.contact-form ::ng-deep .mat-mdc-form-field .mdc-notched-outline .mdc-notched-outline__notch,
+.contact-form ::ng-deep .mat-mdc-form-field .mdc-notched-outline .mdc-notched-outline__trailing {
+  border-color: rgba(148, 163, 184, 0.4);
+}
+
+.contact-form ::ng-deep .mat-mdc-form-field.mat-focused .mdc-notched-outline .mdc-notched-outline__leading,
+.contact-form ::ng-deep .mat-mdc-form-field.mat-focused .mdc-notched-outline .mdc-notched-outline__notch,
+.contact-form ::ng-deep .mat-mdc-form-field.mat-focused .mdc-notched-outline .mdc-notched-outline__trailing {
+  border-color: #8EB69B !important;
+  border-width: 2px;
+}
+
+.contact-form ::ng-deep .mat-form-field-invalid .mat-mdc-text-field-wrapper {
+  background-color: rgba(239, 68, 68, 0.08);
+}
+
+.submit-btn {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+  padding: 14px 28px !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  border-radius: 16px !important;
+  margin-top: 8px;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease !important;
+  transform: perspective(1000px) translateZ(0);
+}
+
+.submit-btn:hover:not(:disabled) {
+  background-color: #1a1a1a !important;
+  transform: perspective(1000px) translateY(-2px) translateZ(10px) scale(1.02);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+}
+
+.submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .contact-form-title {
+    font-size: 20px;
+  }
+
+  .contact-form-subtitle {
+    font-size: 14px;
+  }
+
+  .contact-form-success,
+  .contact-form-error {
+    padding: 16px 20px;
+    margin-bottom: 20px;
+  }
+
+  .contact-form-success p,
+  .contact-form-error p {
+    font-size: 14px;
+  }
+}

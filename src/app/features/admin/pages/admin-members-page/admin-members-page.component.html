@@ -1,0 +1,74 @@
+<div class="admin-page">
+  <h1 class="page-title">Members</h1>
+  <mat-tab-group class="tabs">
+    <mat-tab label="Agents">
+      <div class="table-card">
+        <table class="data-table">
+          <thead><tr><th>Name</th><th>Email</th><th>City</th><th>Listings</th><th>Email Verified</th><th>Subscription</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr *ngFor="let m of agents">
+              <td class="title-cell">{{ m.name }}</td>
+              <td>{{ m.email }}</td>
+              <td>{{ m.city || '-' }}</td>
+              <td>{{ m.listingsCount }}</td>
+              <td><span class="badge" [class.verified]="m.emailVerified">{{ m.emailVerified ? 'Yes' : 'No' }}</span></td>
+              <td><span class="badge sub">{{ subBadge(m.subscriptionStatus) }}</span></td>
+              <td><span class="status-badge" [class.inactive]="!m.active">{{ m.active ? 'Active' : 'Inactive' }}</span></td>
+              <td>
+                <button type="button" class="icon-btn" (click)="viewProfile(m)"><mat-icon>person</mat-icon></button>
+                <button type="button" class="icon-btn" (click)="setActive(m, !m.active)"><mat-icon>{{ m.active ? 'toggle_on' : 'toggle_off' }}</mat-icon></button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </mat-tab>
+    <mat-tab label="Private Sellers">
+      <div class="table-card">
+        <table class="data-table">
+          <thead><tr><th>Name</th><th>Email</th><th>City</th><th>Listings</th><th>Email Verified</th><th>Subscription</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr *ngFor="let m of sellers">
+              <td class="title-cell">{{ m.name }}</td>
+              <td>{{ m.email }}</td>
+              <td>{{ m.city || '-' }}</td>
+              <td>{{ m.listingsCount }}</td>
+              <td><span class="badge" [class.verified]="m.emailVerified">{{ m.emailVerified ? 'Yes' : 'No' }}</span></td>
+              <td><span class="badge sub">{{ subBadge(m.subscriptionStatus) }}</span></td>
+              <td><span class="status-badge" [class.inactive]="!m.active">{{ m.active ? 'Active' : 'Inactive' }}</span></td>
+              <td>
+                <button type="button" class="icon-btn" (click)="viewProfile(m)"><mat-icon>person</mat-icon></button>
+                <button type="button" class="icon-btn" (click)="setActive(m, !m.active)"><mat-icon>{{ m.active ? 'toggle_on' : 'toggle_off' }}</mat-icon></button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </mat-tab>
+    <mat-tab label="Admin Users">
+      <div class="table-card">
+        <table class="data-table">
+          <thead><tr><th>Name</th><th>Email</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr *ngFor="let m of admins">
+              <td class="title-cell">{{ m.name }}</td>
+              <td>{{ m.email }}</td>
+              <td><span class="status-badge" [class.inactive]="!m.active">{{ m.active ? 'Active' : 'Inactive' }}</span></td>
+              <td><button type="button" class="icon-btn" (click)="viewProfile(m)"><mat-icon>person</mat-icon></button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+  <div class="modal-overlay" *ngIf="showProfile && selectedMember" (click)="closeProfile()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <button type="button" class="modal-close" (click)="closeProfile()"><mat-icon>close</mat-icon></button>
+      <h2>{{ selectedMember.name }}</h2>
+      <p><strong>Email:</strong> {{ selectedMember.email }}</p>
+      <p><strong>Role:</strong> {{ selectedMember.role }}</p>
+      <p><strong>Joined:</strong> {{ selectedMember.joinedAt }}</p>
+      <p><strong>Subscription:</strong> {{ subBadge(selectedMember.subscriptionStatus) }}</p>
+    </div>
+  </div>
+</div>

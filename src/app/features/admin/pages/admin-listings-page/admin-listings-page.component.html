@@ -1,0 +1,84 @@
+<div class="admin-page">
+  <h1 class="page-title">Listings</h1>
+  <div class="filters-row" *ngIf="!loading && listings.length > 0">
+    <mat-form-field appearance="outline" class="filter-field">
+      <mat-label>Status</mat-label>
+      <mat-select [(ngModel)]="filterStatus">
+        <mat-option value="">All</mat-option>
+        <mat-option value="approved">Approved</mat-option>
+        <mat-option value="pending">Pending</mat-option>
+        <mat-option value="rejected">Rejected</mat-option>
+        <mat-option value="expired">Expired</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="filter-field">
+      <mat-label>Category</mat-label>
+      <mat-select [(ngModel)]="filterCategory">
+        <mat-option value="">All</mat-option>
+        <mat-option *ngFor="let c of categories" [value]="c">{{ c }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="filter-field">
+      <mat-label>City</mat-label>
+      <mat-select [(ngModel)]="filterCity">
+        <mat-option value="">All</mat-option>
+        <mat-option *ngFor="let c of cities" [value]="c">{{ c }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+  <div class="table-card" *ngIf="!loading; else skeletonTable">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Category</th>
+          <th>City</th>
+          <th>Agent / Seller</th>
+          <th>Status</th>
+          <th>Featured</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of filteredListings">
+          <td class="title-cell">{{ item.title }}</td>
+          <td>{{ item.category }}</td>
+          <td>{{ item.city }}</td>
+          <td>{{ item.agentOrSeller }}</td>
+          <td><span class="status-badge" [class]="item.status">{{ item.status }}</span></td>
+          <td>
+            <button type="button" class="toggle-btn" [class.active]="item.featured" (click)="toggleFeatured(item)">
+              {{ item.featured ? 'Yes' : 'No' }}
+            </button>
+          </td>
+          <td class="actions-cell">
+            <button type="button" class="icon-btn" (click)="viewDetails(item)" title="View"> <mat-icon>visibility</mat-icon> </button>
+            <button type="button" class="icon-btn" *ngIf="item.status === 'pending'" (click)="approve(item)" title="Approve"> <mat-icon>check_circle</mat-icon> </button>
+            <button type="button" class="icon-btn" *ngIf="item.status === 'pending'" (click)="reject(item)" title="Reject"> <mat-icon>cancel</mat-icon> </button>
+            <button type="button" class="icon-btn" (click)="toggleActive(item)" [title]="item.status === 'approved' ? 'Deactivate' : 'Activate'">
+              <mat-icon>{{ item.status === 'approved' ? 'toggle_on' : 'toggle_off' }}</mat-icon>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="empty-state" *ngIf="filteredListings.length === 0">
+      <mat-icon>inbox</mat-icon>
+      <p>No listings found.</p>
+    </div>
+  </div>
+  <ng-template #skeletonTable>
+    <div class="skeleton-table"></div>
+  </ng-template>
+  <div class="modal-overlay" *ngIf="showDetailModal && selectedListing" (click)="closeModal()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <button type="button" class="modal-close" (click)="closeModal()"><mat-icon>close</mat-icon></button>
+      <h2>{{ selectedListing.title }}</h2>
+      <p><strong>Category:</strong> {{ selectedListing.category }}</p>
+      <p><strong>City:</strong> {{ selectedListing.city }}</p>
+      <p><strong>Agent/Seller:</strong> {{ selectedListing.agentOrSeller }}</p>
+      <p><strong>Status:</strong> {{ selectedListing.status }}</p>
+      <p><strong>Featured:</strong> {{ selectedListing.featured ? 'Yes' : 'No' }}</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,35 @@
+<div class="property-detail-container" *ngIf="loading">
+  <div class="loading-wrap"><mat-spinner diameter="40"></mat-spinner><p>Loading property...</p></div>
+</div>
+<div class="property-detail-container" *ngIf="!loading && property; else notFound">
+  <button type="button" class="back-btn" (click)="backToList()">
+    <mat-icon>arrow_back</mat-icon>
+    Back to Properties
+  </button>
+  <div class="detail-hero">
+    <img [src]="images[0]" [alt]="property!.title" class="detail-image" loading="lazy">
+  </div>
+  <div class="detail-body">
+    <h1 class="detail-title">{{ property.title }}</h1>
+    <p class="detail-price">{{ formatPrice(property.price) }}<span *ngIf="property.listingType === 'rent'">/mo</span></p>
+    <p class="detail-address"><mat-icon>location_on</mat-icon> {{ fullAddress() }}</p>
+    <p class="detail-description">{{ property.description }}</p>
+    <div class="detail-specs">
+      <span class="spec"><mat-icon>bed</mat-icon> {{ property.bedrooms }} beds</span>
+      <span class="spec"><mat-icon>bathtub</mat-icon> {{ property.bathrooms }} baths</span>
+      <span class="spec"><mat-icon>square_foot</mat-icon> {{ property.squareFeet }} sq ft</span>
+      <span class="spec">{{ property.propertyType }}</span>
+    </div>
+    <div class="detail-actions">
+      <a routerLink="/visitor/contact" class="book-tour-btn">Book a Tour</a>
+      <button type="button" class="secondary-btn" (click)="backToList()">View All Properties</button>
+    </div>
+  </div>
+</div>
+<ng-template #notFound>
+  <div class="not-found">
+    <h2>Property not found</h2>
+    <p>The property you're looking for doesn't exist or has been removed.</p>
+    <a routerLink="/visitor/properties" class="back-link">Back to Properties</a>
+  </div>
+</ng-template>

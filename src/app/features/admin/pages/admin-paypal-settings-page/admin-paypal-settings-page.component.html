@@ -1,0 +1,24 @@
+<div class="admin-page">
+  <h1 class="page-title">PayPal Settings</h1>
+  <p class="page-desc">Frontend-only configuration. These values are stored locally and will be used when integrating the payment API.</p>
+  <div class="settings-card" *ngIf="settings; else loadingSettings">
+    <h2 class="section-title">PayPal</h2>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Client ID</mat-label>
+      <input matInput [(ngModel)]="settings.paypalClientId" placeholder="Demo or live client ID">
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Secret (masked)</mat-label>
+      <input matInput [(ngModel)]="settings.paypalSecretMasked" type="password" placeholder="••••••••">
+    </mat-form-field>
+    <div class="toggle-row">
+      <span>Sandbox mode</span>
+      <mat-slide-toggle [(ngModel)]="settings.paypalSandbox"></mat-slide-toggle>
+    </div>
+    <div class="actions-row">
+      <p class="saved-msg" *ngIf="saved">Settings saved.</p>
+      <button type="button" class="primary-btn" (click)="save()">Save PayPal Settings</button>
+    </div>
+  </div>
+  <ng-template #loadingSettings><div class="skeleton-card"></div></ng-template>
+</div>

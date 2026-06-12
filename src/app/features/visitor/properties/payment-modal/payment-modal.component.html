@@ -1,0 +1,70 @@
+<div class="payment-modal" role="dialog" aria-modal="true" aria-labelledby="payment-modal-title">
+  <div class="payment-content" *ngIf="step === 'form'">
+    <h2 id="payment-modal-title" class="payment-title">Checkout</h2>
+    <div class="summary-card">
+      <img [src]="mainImage" [alt]="property.title" class="summary-img">
+      <div class="summary-info">
+        <h3 class="summary-title">{{ property.title }}</h3>
+        <p class="summary-price">{{ formatPrice(property.price) }}</p>
+      </div>
+    </div>
+    <div class="form-section">
+      <h3 class="form-heading">Buyer information</h3>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Full Name</mat-label>
+        <input matInput [(ngModel)]="fullName" name="fullName" required>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" [(ngModel)]="email" name="email" required>
+        <mat-error *ngIf="email && !emailValid">Enter a valid email</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Phone</mat-label>
+        <input matInput [(ngModel)]="phone" name="phone" required>
+      </mat-form-field>
+    </div>
+    <div class="form-section">
+      <h3 class="form-heading">Payment method</h3>
+      <p class="method-label">PayPal (demo)</p>
+      <div class="paypal-card">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>PayPal Email</mat-label>
+          <input matInput type="email" [(ngModel)]="paypalEmail" name="paypalEmail" required>
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Password</mat-label>
+          <input matInput type="password" [(ngModel)]="paypalPassword" name="paypalPassword" required>
+        </mat-form-field>
+        <button type="button" class="pay-btn" (click)="pay()" [disabled]="!formValid">
+          Pay {{ formatPrice(property.price) }}
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="payment-content payment-loading" *ngIf="step === 'loading'">
+    <div class="loading-spinner" aria-hidden="true"></div>
+    <p class="loading-text">Processing payment...</p>
+  </div>
+  <div class="payment-content payment-success" *ngIf="step === 'success'">
+    <div class="success-icon" aria-hidden="true">
+      <mat-icon>check_circle</mat-icon>
+    </div>
+    <h2 class="success-title">Payment Successful</h2>
+    <p class="success-id">Transaction ID: {{ transactionId }}</p>
+    <p class="success-date">Date: {{ paymentDate }}</p>
+    <div class="success-actions">
+      <button type="button" class="btn-dashboard" (click)="goToDashboard()">Go to Dashboard</button>
+      <button type="button" class="btn-close" (click)="close()">Close</button>
+    </div>
+  </div>
+  <div class="payment-content payment-failed" *ngIf="step === 'failed'">
+    <div class="failed-icon" aria-hidden="true">
+      <mat-icon>error</mat-icon>
+    </div>
+    <h2 class="failed-title">Payment failed</h2>
+    <p class="failed-message">{{ errorMessage }}</p>
+    <button type="button" class="btn-retry" (click)="retry()">Retry</button>
+    <button type="button" class="btn-close" (click)="close()">Close</button>
+  </div>
+</div>

@@ -1,0 +1,25 @@
+<div class="admin-page">
+  <h1 class="page-title">Profile</h1>
+  <div class="profile-card">
+    <h2 class="section-title">Account</h2>
+    <form [formGroup]="form" (ngSubmit)="saveProfile()">
+      <mat-form-field appearance="outline" class="full-width"><mat-label>Name</mat-label><input matInput formControlName="name"></mat-form-field>
+      <mat-form-field appearance="outline" class="full-width"><mat-label>Email</mat-label><input matInput formControlName="email" type="email"></mat-form-field>
+      <p class="success-msg" *ngIf="message">{{ message }}</p>
+      <button type="submit" class="primary-btn">Update Profile</button>
+    </form>
+  </div>
+  <div class="profile-card">
+    <h2 class="section-title">Change Password</h2>
+    <form [formGroup]="passwordForm" (ngSubmit)="changePassword()">
+      <mat-form-field appearance="outline" class="full-width"><mat-label>Current password</mat-label><input matInput formControlName="current" type="password"></mat-form-field>
+      <mat-form-field appearance="outline" class="full-width"><mat-label>New password</mat-label><input matInput formControlName="new" type="password"></mat-form-field>
+      <mat-form-field appearance="outline" class="full-width"><mat-label>Confirm new password</mat-label><input matInput formControlName="confirm" type="password"></mat-form-field>
+      <p class="success-msg" *ngIf="passwordMessage">{{ passwordMessage }}</p>
+      <button type="submit" class="primary-btn">Change Password</button>
+    </form>
+  </div>
+  <div class="profile-card">
+    <button type="button" class="logout-btn" (click)="logout()"><mat-icon>logout</mat-icon> Logout</button>
+  </div>
+</div>

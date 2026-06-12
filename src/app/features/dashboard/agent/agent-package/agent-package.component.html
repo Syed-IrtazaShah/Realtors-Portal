@@ -1,0 +1,66 @@
+<div class="page-wrap">
+  <div class="page-header">
+    <div class="page-header-text">
+      <h1 class="page-title">My Package</h1>
+      <p class="page-subtitle">View your subscription and upgrade</p>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="skeleton-card"></div>
+
+  <div *ngIf="!loading && pkg" class="package-card">
+    <h2 class="card-title">{{ pkg.planName }} Plan</h2>
+    <div class="package-details">
+      <div class="detail-row">
+        <span class="label">Ads allowed / used</span>
+        <span class="value">{{ pkg.adsUsed }} / {{ pkg.adsAllowed }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="label">Images per listing</span>
+        <span class="value">{{ pkg.imagesPerListing }}</span>
+      </div>
+      <div class="detail-row" *ngIf="pkg.featuredAllowed > 0">
+        <span class="label">Featured ads</span>
+        <span class="value">{{ pkg.featuredUsed }} / {{ pkg.featuredAllowed }}</span>
+      </div>
+      <div class="detail-row" *ngIf="pkg.extendedAllowed > 0">
+        <span class="label">Extended ads</span>
+        <span class="value">{{ pkg.extendedUsed }} / {{ pkg.extendedAllowed }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="label">Expiry date</span>
+        <span class="value">{{ formatDate(pkg.expiresAt) }}</span>
+      </div>
+      <div class="detail-row" *ngIf="pkg.isExpired">
+        <span class="expired-badge">Expired</span>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn-primary" type="button" (click)="renew()" [disabled]="renewing">
+        {{ renewing ? 'Renewing...' : 'Renew Package' }}
+      </button>
+      <button class="btn-secondary" type="button" routerLink="/dashboard/agent/payments">
+        Upgrade Package
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && plans.length" class="plans-section">
+    <h2 class="section-title">Available plans</h2>
+    <div class="plans-grid">
+      <div *ngFor="let plan of plans" class="plan-card">
+        <h3>{{ plan.name }}</h3>
+        <p class="plan-price">{{ formatPrice(plan.price) }} <span *ngIf="plan.durationDays">/ {{ plan.durationDays }} days</span></p>
+        <ul class="plan-features">
+          <li>{{ plan.maxListings }} listings</li>
+          <li>{{ plan.maxImagesPerListing }} images per listing</li>
+          <li *ngIf="plan.featuredAdsAllowed">{{ plan.featuredAdsAllowed }} featured ads</li>
+          <li *ngIf="plan.extendedAdsAllowed">{{ plan.extendedAdsAllowed }} extended ads</li>
+        </ul>
+        <button class="btn-outline" type="button" (click)="upgrade(plan.id)" [disabled]="upgrading || pkg?.planId === plan.id">
+          {{ pkg?.planId === plan.id ? 'Current' : 'Select' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

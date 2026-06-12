@@ -1,0 +1,37 @@
+<div class="contact-form-wrapper">
+  <h2 class="contact-form-title">{{ title }}</h2>
+  <p class="contact-form-subtitle" *ngIf="subtitle">{{ subtitle }}</p>
+  <div class="contact-form-success" *ngIf="successMessage">
+    <mat-icon>check_circle</mat-icon>
+    <p>{{ successMessage }}</p>
+  </div>
+  <div class="contact-form-error" *ngIf="errorMessage">
+    <mat-icon>error</mat-icon>
+    <p>{{ errorMessage }}</p>
+  </div>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="contact-form" *ngIf="!successMessage" [class.form-loading]="loading">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Full name</mat-label>
+      <input matInput formControlName="name" placeholder="Your full name" aria-label="Your name">
+      <mat-error *ngIf="form.get('name')?.hasError('required')">Name is required</mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Email address</mat-label>
+      <input matInput type="email" formControlName="email" placeholder="your@email.com" aria-label="Your email">
+      <mat-error *ngIf="form.get('email')?.hasError('required')">Email is required</mat-error>
+      <mat-error *ngIf="form.get('email')?.hasError('email')">Enter a valid email address</mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="full-width" *ngIf="showSubject">
+      <mat-label>Subject (optional)</mat-label>
+      <input matInput formControlName="subject" placeholder="Brief subject" aria-label="Subject">
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Message</mat-label>
+      <textarea matInput formControlName="message" rows="5" placeholder="Your message" aria-label="Your message"></textarea>
+      <mat-error *ngIf="form.get('message')?.hasError('required')">Message is required</mat-error>
+    </mat-form-field>
+    <button type="submit" mat-raised-button class="submit-btn" [disabled]="!form.valid || loading">
+      {{ loading ? 'Sending...' : submitLabel }}
+    </button>
+  </form>
+</div>

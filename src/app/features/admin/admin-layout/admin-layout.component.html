@@ -1,0 +1,28 @@
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-text">Admin Panel</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a *ngFor="let item of menuItems" [routerLink]="item.path" routerLinkActive="active" class="nav-item">
+        <mat-icon class="nav-icon">{{ item.icon }}</mat-icon>
+        <span class="nav-label">{{ item.label }}</span>
+      </a>
+    </nav>
+  </aside>
+  <div class="admin-main">
+    <header class="admin-header">
+      <div class="header-spacer"></div>
+      <div class="header-actions">
+        <span class="admin-name">{{ auth.getAdminUser()?.name || 'Admin' }}</span>
+        <button type="button" class="logout-btn" (click)="logout()">
+          <mat-icon>logout</mat-icon>
+          Logout
+        </button>
+      </div>
+    </header>
+    <main class="admin-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>
